@@ -19,6 +19,24 @@ function element(tag, className, text) {
     return node;
 }
 
+function isSafeUrl(value) {
+    try {
+        const url = new URL(value, window.location.origin);
+        return url.protocol === 'http:' || url.protocol === 'https:';
+    } catch {
+        return false;
+    }
+}
+
+function unitLink(unit, className, text) {
+    if (!isSafeUrl(unit.permalink)) return null;
+
+    const link = element('a', className, text);
+    link.href = unit.permalink;
+
+    return link;
+}
+
 async function initializeExplorer() {
     const form = document.querySelector('#unit-filters');
     const map = document.querySelector('#map-units');
@@ -87,6 +105,11 @@ async function initializeExplorer() {
             element('h4', '', 'Apartment features'),
             amenities
         );
+
+        const link = unitLink(unit, 'button unit-detail-link',
+            `View Unit ${unit.unit_number} details`);
+
+        if (link) details.append(link);
     }
 
     function selectUnit(unit, focusMap = false) {
@@ -113,13 +136,15 @@ async function initializeExplorer() {
         }
 
         units.forEach(unit => {
-            const card = element('button', 'unit-result');
-            card.type = 'button';
+            const selected = state.selected?.id === unit.id;
+            const card = element('article',
+                selected ? 'unit-result is-selected' : 'unit-result');
 
-            card.setAttribute('aria-pressed',
-                String(state.selected?.id === unit.id));
+            const select = element('button', 'unit-result-select');
+            select.type = 'button';
+            select.setAttribute('aria-pressed', String(selected));
 
-            card.append(
+            select.append(
                 element('span',
                     `unit-badge status-${unit.availability}`,
                     unit.availability),
@@ -135,9 +160,19 @@ async function initializeExplorer() {
                     `${currency.format(unit.monthly_rent)} / month`)
             );
 
-            card.addEventListener('click', () => {
+            select.addEventListener('click', () => {
                 selectUnit(unit, true);
             });
+
+            card.append(select);
+
+            const link = unitLink(unit, 'unit-result-link', 'View details');
+
+            if (link) {
+                link.setAttribute('aria-label',
+                    `View Unit ${unit.unit_number} details`);
+                card.append(link);
+            }
 
             results.append(card);
         });
@@ -204,6 +239,19 @@ async function initializeExplorer() {
 
     try {
         state.units = await fetchUnits(explorer.dataset.api);
+
+        // Unit pages link back with ?unit=101 to reopen that apartment.
+        const requested = new URLSearchParams(window.location.search)
+            .get('unit');
+        const initial = state.units.find(
+            unit => unit.unit_number === requested
+        );
+
+        if (initial) {
+            state.floor = Number(initial.floor);
+            state.selected = initial;
+        }
+
         render();
     } catch (error) {
         count.textContent = 'Apartment inventory could not be loaded.';

@@ -1,0 +1,166 @@
+@use '../abstracts/variables' as v;
+
+.unit-page {
+    max-width: v.$container;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 64px) clamp(20px, 5vw, 80px) clamp(48px, 7vw, 100px);
+    color: v.$charcoal;
+
+    h2 {
+        font-size: clamp(1.5rem, 2.5vw, 2rem);
+        margin-bottom: 1rem;
+    }
+
+    .unit-detail-panel h3 {
+        font-size: 1.2rem;
+        margin-bottom: .5rem;
+    }
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+    font-size: .85rem;
+    color: v.$muted;
+
+    li + li::before {
+        content: '/';
+        margin-right: .5rem;
+    }
+
+    a {
+        color: v.$pine;
+    }
+}
+
+.unit-page-header {
+    margin-bottom: 2.5rem;
+
+    h1 {
+        margin: 1rem 0 .5rem;
+        color: v.$pine;
+    }
+
+    .unit-price {
+        margin: .5rem 0 0;
+    }
+}
+
+.unit-page-location {
+    margin: 0;
+    color: v.$muted;
+}
+
+.unit-page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    gap: 2rem;
+    align-items: start;
+}
+
+.unit-page-section + .unit-page-section {
+    margin-top: 2.5rem;
+}
+
+.unit-floor-plan {
+    margin: 0;
+    padding: 1rem;
+    background: v.$white;
+    border: 1px solid v.$border;
+    border-radius: v.$radius;
+
+    figcaption {
+        margin-top: .75rem;
+        font-size: .75rem;
+        color: v.$muted;
+    }
+}
+
+.unit-floor-plan-placeholder {
+    display: grid;
+    place-items: center;
+    min-height: 260px;
+    padding: 2rem;
+    background: repeating-linear-gradient(
+        45deg,
+        v.$white,
+        v.$white 12px,
+        #f0f2ec 12px,
+        #f0f2ec 24px
+    );
+    border: 1px dashed #a1aa9e;
+    border-radius: v.$radius;
+    text-align: center;
+
+    p {
+        margin: 0;
+        color: v.$muted;
+    }
+}
+
+.unit-page-summary {
+    position: sticky;
+    top: 1.5rem;
+
+    .unit-amenities {
+        margin-bottom: 1.5rem;
+    }
+}
+
+.unit-map-link {
+    width: 100%;
+}
+
+.unit-disclaimer {
+    margin: 1rem 0 0;
+    font-size: .75rem;
+    color: v.$muted;
+}
+
+.unit-pagination {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid v.$border;
+
+    a {
+        display: flex;
+        flex-direction: column;
+        color: v.$pine;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    span {
+        font-size: .75rem;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        color: v.$muted;
+    }
+}
+
+.unit-pagination-next {
+    margin-left: auto;
+    text-align: right;
+}
+
+@media (max-width: v.$breakpoint-tablet) {
+    .unit-page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .unit-page-summary {
+        position: static;
+    }
+}

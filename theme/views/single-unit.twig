@@ -1,0 +1,122 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<article class="unit-page">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="{{ site.url }}/">Home</a></li>
+            <li><a href="{{ unit.map_url }}">Apartments</a></li>
+            <li aria-current="page">{{ unit.title }}</li>
+        </ol>
+    </nav>
+
+    <header class="unit-page-header">
+        {% if unit.status %}
+            <span class="unit-badge status-{{ unit.status.value }}">
+                {{ unit.status.label }}
+            </span>
+        {% else %}
+            <span class="unit-badge">Availability not listed</span>
+        {% endif %}
+
+        <h1>{{ unit.title }}</h1>
+
+        <p class="unit-page-location">
+            Building A{% if unit.floor %} · Floor {{ unit.floor }}{% endif %}
+        </p>
+
+        <p class="unit-price">
+            {{ unit.rent ?: 'Rent not listed' }}
+        </p>
+    </header>
+
+    <div class="unit-page-layout">
+        <div class="unit-page-main">
+            <section class="unit-page-section"
+                     aria-labelledby="floor-plan-heading">
+                <h2 id="floor-plan-heading">Floor plan</h2>
+
+                {% if unit.floor_plan %}
+                    <figure class="unit-floor-plan">
+                        {{ unit.floor_plan|raw }}
+                        <figcaption>
+                            Illustrative floor plan. Not drawn to scale.
+                        </figcaption>
+                    </figure>
+                {% else %}
+                    <div class="unit-floor-plan-placeholder">
+                        <p>A floor plan for {{ unit.title }} is coming soon.</p>
+                    </div>
+                {% endif %}
+            </section>
+
+            {% if post.content %}
+                <section class="unit-page-section"
+                         aria-labelledby="about-heading">
+                    <h2 id="about-heading">About this apartment</h2>
+                    <div class="unit-description">
+                        {{ post.content }}
+                    </div>
+                </section>
+            {% endif %}
+        </div>
+
+        <aside class="unit-detail-panel unit-page-summary"
+               aria-labelledby="details-heading">
+            <h2 id="details-heading">Apartment details</h2>
+
+            <dl class="unit-specs">
+                {% for spec in unit.specs %}
+                    <div>
+                        <dt>{{ spec.label }}</dt>
+                        <dd>{{ spec.value }}</dd>
+                    </div>
+                {% endfor %}
+            </dl>
+
+            <h3>Apartment features</h3>
+
+            {% if unit.amenities %}
+                <ul class="unit-amenities">
+                    {% for amenity in unit.amenities %}
+                        <li>{{ amenity }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No features listed for this apartment.</p>
+            {% endif %}
+
+            <a class="button unit-map-link" href="{{ unit.map_url }}">
+                View on floor map
+            </a>
+
+            <p class="unit-disclaimer">
+                Aspen Ridge Living is a fictional property created for a
+                portfolio demonstration. Applications are not accepted.
+            </p>
+        </aside>
+    </div>
+
+    {% if unit.neighbors.previous or unit.neighbors.next %}
+        <nav class="unit-pagination" aria-label="More apartments">
+            {% if unit.neighbors.previous %}
+                <a class="unit-pagination-previous"
+                   href="{{ unit.neighbors.previous.url }}">
+                    <span>Previous</span>
+                    {{ unit.neighbors.previous.title }}
+                </a>
+            {% endif %}
+
+            {% if unit.neighbors.next %}
+                <a class="unit-pagination-next"
+                   href="{{ unit.neighbors.next.url }}">
+                    <span>Next</span>
+                    {{ unit.neighbors.next.title }}
+                </a>
+            {% endif %}
+        </nav>
+    {% endif %}
+
+</article>
+{% endblock %}
