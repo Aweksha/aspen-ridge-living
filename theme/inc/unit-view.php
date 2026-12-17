@@ -59,9 +59,12 @@ function aspen_unit_number(int $post_id): ?string
 }
 
 /**
- * Responsive floor plan markup, or null when no valid image is assigned.
+ * Responsive floor plan image, caption and full-size link, or null when
+ * no valid image is assigned.
+ *
+ * @return array{html: string, caption: string, full_url: string}|null
  */
-function aspen_unit_floor_plan(int $post_id, string $title): ?string
+function aspen_unit_floor_plan(int $post_id, string $title): ?array
 {
     $image_id = aspen_unit_int(
         aspen_unit_field('floor_plan_image', $post_id),
@@ -86,7 +89,19 @@ function aspen_unit_floor_plan(int $post_id, string $title): ?string
         'sizes' => '(max-width: 1024px) 100vw, 60vw',
     ]);
 
-    return $html !== '' ? $html : null;
+    if ($html === '') {
+        return null;
+    }
+
+    $caption = trim((string) wp_get_attachment_caption($image_id));
+
+    return [
+        'html' => $html,
+        'caption' => $caption !== ''
+            ? $caption
+            : 'Illustrative floor plan. Not drawn to scale.',
+        'full_url' => (string) wp_get_attachment_image_url($image_id, 'full'),
+    ];
 }
 
 /**

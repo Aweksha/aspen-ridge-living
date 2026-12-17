@@ -73,10 +73,24 @@
     border: 1px solid v.$border;
     border-radius: v.$radius;
 
+    img {
+        width: 100%;
+        border-radius: 4px;
+    }
+
     figcaption {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: .5rem 1rem;
         margin-top: .75rem;
         font-size: .75rem;
         color: v.$muted;
+
+        a {
+            color: v.$pine;
+            font-weight: 600;
+        }
     }
 }
 

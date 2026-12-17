@@ -39,9 +39,14 @@
 
                 {% if unit.floor_plan %}
                     <figure class="unit-floor-plan">
-                        {{ unit.floor_plan|raw }}
+                        {{ unit.floor_plan.html|raw }}
                         <figcaption>
-                            Illustrative floor plan. Not drawn to scale.
+                            {{ unit.floor_plan.caption }}
+                            {% if unit.floor_plan.full_url %}
+                                <a href="{{ unit.floor_plan.full_url }}">
+                                    Open full-size plan
+                                </a>
+                            {% endif %}
                         </figcaption>
                     </figure>
                 {% else %}
