@@ -1,0 +1,54 @@
+@use '../abstracts/variables' as *;
+
+.hero {
+    min-height: 72vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(48px, 8vw, 120px);
+    background: linear-gradient(
+        125deg,
+        $pine 0%,
+        #3B5144 60%,
+        #596B55 100%
+    );
+    color: $ivory;
+
+    h1 {
+        max-width: 850px;
+    }
+
+    p {
+        max-width: 580px;
+    }
+
+    p:first-child {
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.8rem;
+    }
+
+    .button {
+        margin-top: 12px;
+    }
+}
+
+#apartments,
+#amenities,
+#contact {
+    padding: clamp(48px, 7vw, 100px)
+             clamp(24px, 8vw, 120px);
+}
+
+#apartments {
+    background: $ivory;
+}
+
+#amenities {
+    background: #E8EBE2;
+}
+
+#contact {
+    background: $white;
+}

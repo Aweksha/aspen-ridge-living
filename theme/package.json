@@ -1,0 +1,16 @@
+{
+  "name": "aspen-ridge-living",
+  "version": "1.0.0",
+  "description": "Custom WordPress apartment leasing theme",
+  "scripts": {
+    "build": "sass src/scss/main.scss assets/css/main.css --style=compressed --no-source-map",
+    "watch": "sass --watch src/scss/main.scss:assets/css/main.css"
+  },
+  "keywords": [],
+  "author": "Aweksha Ghimire",
+  "license": "MIT",
+  "devDependencies": {
+    "sass": "^2.1.0"
+  },
+  "private": true
+}

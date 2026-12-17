@@ -1,0 +1,16 @@
+@use '../abstracts/variables' as *;
+
+.site-footer {
+    background: $pine;
+    color: $ivory;
+    padding: 48px clamp(24px, 6vw, 100px);
+
+    p {
+        margin-bottom: 8px;
+    }
+
+    p:last-child {
+        font-size: 0.8rem;
+        opacity: 0.8;
+    }
+}

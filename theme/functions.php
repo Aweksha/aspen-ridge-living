@@ -31,11 +31,15 @@ add_action('after_setup_theme', 'aspen_theme_setup');
 
 function aspen_enqueue_assets(): void
 {
+    $css_path = get_theme_file_path('/assets/css/main.css');
+
     wp_enqueue_style(
         'aspen-theme',
-        get_stylesheet_uri(),
+        get_theme_file_uri('/assets/css/main.css'),
         [],
-        '1.0.0'
+        file_exists($css_path)
+            ? (string) filemtime($css_path)
+            : '1.0.0'
     );
 }
 

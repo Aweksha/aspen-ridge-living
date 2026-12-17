@@ -1,0 +1,46 @@
+@use '../abstracts/variables' as *;
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px clamp(20px, 5vw, 80px);
+    background: $ivory;
+    border-bottom: 1px solid $border;
+
+    .site-logo {
+        font-family: $font-heading;
+        font-size: 1.65rem;
+        color: $pine;
+        text-decoration: none;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+
+        a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+                text-underline-offset: 6px;
+            }
+        }
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        nav {
+            gap: 16px;
+        }
+    }
+}
