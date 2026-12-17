@@ -69,7 +69,7 @@ backgrounds. Those pairs were calculated by hand (below).
 
 | Requirement | What was done | How it was checked |
 | --- | --- | --- |
-| Keyboard access to the map (2.1.1) | The map is one tab stop. Arrow keys move between matching units by grid position, skipping units filtered out; Home and End jump to the first and last; Enter or Space selects. | Scripted key presses in Chrome: Tab, arrows in all directions, Home, End, Enter, and arrows next to filtered units. |
+| Keyboard access to the map (2.1.1) | The map is one tab stop. Arrow keys move between matching units by grid position, skipping units filtered out; Home and End jump to the first and last; Enter or Space selects. | Key presses in headless Chrome, now automated in `tests/browser/explorer.test.mjs`: Tab, arrows, Home, End, Enter, and arrows next to filtered units. |
 | Focus visible (2.4.7) | Every control has a 3 px outline. Map units get a separate dashed ring so focus never looks like selection. | Screenshot of a focused unit next to a selected one. |
 | Label in name (2.5.3) | Map unit names contain their visible text ("Unit 101 1 bed Available, $1,650 per month"). "View details" links keep their visible text and add hidden text: "View details for Unit 101". | axe `label-content-name-mismatch`. |
 | Status not by colour alone (1.4.1) | Map units, cards and badges show the status as text as well as colour. | Visual review. |

@@ -1,0 +1,19 @@
+{
+  "name": "aspen-ridge-living-tests",
+  "private": true,
+  "description": "Test tooling for the Aspen Ridge Living theme and plugin. The theme build lives in theme/package.json.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:api": "scripts/test-api.sh",
+    "test:pages": "python3 scripts/test-unit-pages.py",
+    "test:browser": "node --test --test-concurrency=1 \"tests/browser/*.test.mjs\"",
+    "test": "npm run test:api && npm run test:pages && npm run test:browser",
+    "screenshots": "node tests/browser/screenshots.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}
