@@ -13,6 +13,7 @@ defined('ABSPATH') || exit;
 require_once __DIR__ . '/includes/post-types.php';
 require_once __DIR__ . '/includes/taxonomies.php';
 require_once __DIR__ . '/includes/custom-fields.php';
+require_once __DIR__ . '/includes/rest-api.php';
 
 function aspen_core_activate(): void
 {
