@@ -1,0 +1,34 @@
+{% extends "base.twig" %}
+
+{% block content %}
+
+<section class="hero">
+    <p>{{ property.location }}</p>
+    <h1>{{ property.tagline }}</h1>
+    <p>{{ property.description }}</p>
+
+    <a href="#apartments" class="button">
+        Explore Apartments
+    </a>
+</section>
+
+<section id="apartments">
+    <h2>Find Your Next Home</h2>
+    <p>
+        Explore {{ property.total_units }} apartment homes
+        across {{ property.total_floors }} floors.
+    </p>
+    <p>Interactive apartment map coming soon.</p>
+</section>
+
+<section id="amenities">
+    <h2>Designed Around Your Lifestyle</h2>
+    <p>Discover our community amenities.</p>
+</section>
+
+<section id="contact">
+    <h2>Discover Aspen Ridge Living</h2>
+    <p>Denver, Colorado</p>
+</section>
+
+{% endblock %}

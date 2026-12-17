@@ -1,0 +1,14 @@
+{% extends "base.twig" %}
+
+{% block content %}
+    {% for post in posts %}
+        <article>
+            <h2>
+                <a href="{{ post.link }}">{{ post.title }}</a>
+            </h2>
+            {{ post.excerpt }}
+        </article>
+    {% else %}
+        <p>No content available.</p>
+    {% endfor %}
+{% endblock %}
