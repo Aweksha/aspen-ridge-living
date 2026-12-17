@@ -1,0 +1,9 @@
+{
+    "name": "aweksha/aspen-ridge-living",
+    "description": "Custom WordPress theme for an interactive apartment leasing website",
+    "type": "wordpress-theme",
+    "license": "MIT",
+    "require": {
+        "timber/timber": "^2.0"
+    }
+}
