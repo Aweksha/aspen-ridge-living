@@ -53,7 +53,6 @@
 
     .eyebrow {
         color: $ivory;
-        opacity: .85;
     }
 
     a:focus-visible {
@@ -167,7 +166,7 @@
 .community-card {
     .icon {
         margin-bottom: 16px;
-        color: $bronze;
+        color: #8a6a3c;
     }
 
     p {
@@ -231,5 +230,22 @@
     .community-card,
     .contact-card {
         padding: 1.25rem;
+    }
+}
+
+// 404 ---------------------------------------------------------------------------
+
+.not-found {
+    @extend %section;
+    min-height: 60vh;
+
+    h1 {
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        color: $pine;
+    }
+
+    p:not(.eyebrow) {
+        max-width: 560px;
+        color: $muted;
     }
 }

@@ -44,6 +44,8 @@ function initializeExplorer() {
     const count = document.querySelector('#inventory-count');
     const floorTitle = document.querySelector('#floor-title');
     const floorButtons = explorer.querySelectorAll('[data-floor]');
+    const announcer = document.querySelector('#explorer-announcer');
+    const mapScroll = explorer.querySelector('.map-scroll');
 
     const state = {
         status: 'loading',
@@ -62,9 +64,24 @@ function initializeExplorer() {
         render();
     }
 
+    // Short screen reader message; the details panel itself is not live,
+    // so a selection is not read out in full.
+    function announce(message) {
+        if (!announcer) return;
+
+        announcer.textContent = '';
+        requestAnimationFrame(() => {
+            announcer.textContent = message;
+        });
+    }
+
     function selectUnit(unit, focusMap = false) {
         state.selected = unit;
         render();
+
+        announce(`Unit ${unit.unit_number} selected: ` +
+            `${bedroomLabel(unit.bedrooms)}, ${unit.availability}, ` +
+            `${currency.format(unit.monthly_rent)} per month.`);
 
         if (focusMap) {
             map.querySelector('.is-selected')?.focus();
@@ -80,6 +97,11 @@ function initializeExplorer() {
         const image = element('img');
 
         image.src = unit.floor_plan_image;
+
+        if (unit.floor_plan_srcset) {
+            image.srcset = unit.floor_plan_srcset;
+            image.sizes = '(max-width: 1024px) 90vw, 360px';
+        }
         image.alt = unit.floor_plan_alt ||
             `Illustrative floor plan for Unit ${unit.unit_number}`;
         image.loading = 'lazy';
@@ -222,8 +244,9 @@ function initializeExplorer() {
             const link = unitLink(unit, 'unit-result-link', 'View details');
 
             if (link) {
-                link.setAttribute('aria-label',
-                    `View Unit ${unit.unit_number} details`);
+                // Visible text stays first so the accessible name contains it.
+                link.append(element('span', 'visually-hidden',
+                    ` for Unit ${unit.unit_number}`));
                 card.append(link);
             }
 
@@ -367,6 +390,19 @@ function initializeExplorer() {
     form.addEventListener('reset', () => {
         requestAnimationFrame(render);
     });
+
+    // The map region is a tab stop only when it actually scrolls.
+    if (mapScroll && 'ResizeObserver' in window) {
+        new ResizeObserver(() => {
+            const scrollable = mapScroll.scrollWidth > mapScroll.clientWidth + 1;
+
+            if (scrollable) {
+                mapScroll.setAttribute('tabindex', '0');
+            } else {
+                mapScroll.removeAttribute('tabindex');
+            }
+        }).observe(mapScroll);
+    }
 
     load();
 }

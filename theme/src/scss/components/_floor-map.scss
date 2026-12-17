@@ -33,7 +33,7 @@
         font: inherit;
         background: v.$white;
         color: v.$charcoal;
-        border: 1px solid #a1aa9e;
+        border: 1px solid #7d8679;
         border-radius: 5px;
     }
 }
@@ -164,7 +164,7 @@
 }
 
 .corridor-label {
-    fill: #62685f;
+    fill: #5a6057;
     font-size: 12px;
     letter-spacing: 2px;
     text-anchor: middle;
@@ -225,10 +225,26 @@
     }
 
     &:hover:not(.is-filtered) .unit-shape,
-    &:focus-visible .unit-shape,
     &.is-selected .unit-shape {
         stroke: v.$pine;
         stroke-width: 5;
+    }
+
+    // Focus is drawn as a separate dashed ring so it never looks like
+    // selection (WCAG 2.4.7 / 2.4.13).
+    .unit-focus-ring {
+        fill: none;
+        stroke: none;
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible .unit-focus-ring {
+        stroke: v.$charcoal;
+        stroke-width: 3;
+        stroke-dasharray: 8 5;
     }
 
     &.is-filtered {

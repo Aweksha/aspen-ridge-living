@@ -85,7 +85,9 @@ function aspen_unit_floor_plan(int $post_id, string $title): ?array
     $html = wp_get_attachment_image($image_id, 'large', false, [
         'alt' => $alt !== '' ? $alt : "Illustrative floor plan for {$title}",
         'class' => 'unit-floor-plan-image',
-        'loading' => 'lazy',
+        // The plan is the main image of a unit page (its LCP element).
+        'loading' => 'eager',
+        'fetchpriority' => 'high',
         'sizes' => '(max-width: 1024px) 100vw, 60vw',
     ]);
 

@@ -5,6 +5,8 @@ defined('ABSPATH') || exit;
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/inc/unit-view.php';
 require_once __DIR__ . '/inc/home-view.php';
+require_once __DIR__ . '/inc/seo.php';
+require_once __DIR__ . '/inc/media.php';
 
 \Timber\Timber::init();
 \Timber\Timber::$dirname = ['views'];

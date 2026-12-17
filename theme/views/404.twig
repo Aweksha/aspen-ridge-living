@@ -1,0 +1,16 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<section class="not-found" aria-labelledby="not-found-heading">
+    <p class="eyebrow">Page not found</p>
+    <h1 id="not-found-heading">This page isn't here</h1>
+    <p>
+        The page may have moved, or the address may be mistyped. You can
+        still browse every apartment on the floor map.
+    </p>
+    <div class="hero-actions">
+        <a class="button" href="{{ site.url }}/#apartments">Explore apartments</a>
+        <a class="button button-outline" href="{{ site.url }}/">Go to the home page</a>
+    </div>
+</section>
+{% endblock %}

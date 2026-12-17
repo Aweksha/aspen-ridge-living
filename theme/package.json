@@ -6,12 +6,13 @@
     "build": "npm run build:css && npm run build:js",
     "watch": "sass --watch src/scss/main.scss:assets/css/main.css",
     "build:css": "sass src/scss/main.scss assets/css/main.css --style=compressed --no-source-map",
-    "build:js": "mkdir -p assets/js && cp src/js/*.js assets/js/"
+    "build:js": "rm -f assets/js/*.js && esbuild src/js/main.js src/js/navigation.js --bundle --format=esm --minify --target=es2020 --outdir=assets/js"
   },
   "keywords": [],
   "author": "Aweksha Ghimire",
   "license": "MIT",
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "sass": "^2.1.0"
   },
   "private": true,
