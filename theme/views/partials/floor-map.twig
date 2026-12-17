@@ -1,0 +1,80 @@
+<div class="apartment-explorer"
+     id="apartment-explorer"
+     data-api="{{ function('rest_url', 'aspen/v1/units')|e('html_attr') }}">
+
+    {% include 'partials/unit-filters.twig' %}
+
+    <div class="explorer-toolbar">
+        <div class="floor-selector"
+             role="group"
+             aria-label="Select building floor">
+            <button type="button" data-floor="1"
+                    aria-pressed="true">Floor 1</button>
+            <button type="button" data-floor="2"
+                    aria-pressed="false">Floor 2</button>
+        </div>
+
+        <p id="inventory-count" role="status">
+            Loading apartments...
+        </p>
+    </div>
+
+    <div class="explorer-layout">
+        <div class="map-panel">
+            <div class="map-heading">
+                <div>
+                    <span class="map-eyebrow">Building A</span>
+                    <h3 id="floor-title">Floor 1</h3>
+                </div>
+                <span aria-hidden="true">N ↑</span>
+            </div>
+
+            <div class="map-legend">
+                <span><i class="legend-available"></i>Available</span>
+                <span><i class="legend-reserved"></i>Reserved</span>
+                <span><i class="legend-occupied"></i>Occupied</span>
+            </div>
+
+            <svg id="building-map"
+                 viewBox="0 0 800 480"
+                 role="group"
+                 aria-label="Interactive apartment floor map"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <rect x="20" y="20" width="760" height="440"
+                      rx="8" class="building-outline"/>
+
+                <rect x="30" y="200" width="740" height="80"
+                      class="building-corridor"/>
+
+                <text x="400" y="245"
+                      class="corridor-label">CENTRAL CORRIDOR</text>
+
+                <g id="map-units"></g>
+
+                <g class="map-common-area" aria-hidden="true">
+                    <rect x="30" y="210" width="75" height="60"/>
+                    <text x="67" y="245">STAIRS</text>
+
+                    <rect x="695" y="210" width="75" height="60"/>
+                    <text x="732" y="245">LIFT</text>
+                </g>
+            </svg>
+
+            <p class="map-note">
+                Conceptual building layout. Not drawn to scale.
+            </p>
+        </div>
+
+        {% include 'partials/unit-card.twig' %}
+    </div>
+
+    <div class="inventory-results">
+        <h3>Matching apartments</h3>
+        <div id="unit-results" class="unit-results"></div>
+    </div>
+
+    <noscript>
+        <p>Enable JavaScript to explore apartment availability.</p>
+    </noscript>
+</div>

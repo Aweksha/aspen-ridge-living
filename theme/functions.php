@@ -44,3 +44,25 @@ function aspen_enqueue_assets(): void
 }
 
 add_action('wp_enqueue_scripts', 'aspen_enqueue_assets');
+
+function aspen_enqueue_explorer(): void
+{
+    if (!is_front_page()) {
+        return;
+    }
+
+    $path = get_theme_file_path('/assets/js/main.js');
+
+    if (!file_exists($path)) {
+        return;
+    }
+
+    wp_enqueue_script_module(
+        'aspen-explorer',
+        get_theme_file_uri('/assets/js/main.js'),
+        [],
+        (string) filemtime($path)
+    );
+}
+
+add_action('wp_enqueue_scripts', 'aspen_enqueue_explorer');

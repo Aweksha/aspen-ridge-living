@@ -1,0 +1,37 @@
+<form class="unit-filters" id="unit-filters">
+    <div class="filter-field">
+        <label for="bedroom-filter">Bedrooms</label>
+        <select id="bedroom-filter" name="bedrooms">
+            <option value="">Any bedrooms</option>
+            <option value="0">Studio</option>
+            <option value="1">1 bedroom</option>
+            <option value="2">2 bedrooms</option>
+            <option value="3">3 bedrooms</option>
+        </select>
+    </div>
+
+    <div class="filter-field">
+        <label for="availability-filter">Availability</label>
+        <select id="availability-filter" name="availability">
+            <option value="">All apartments</option>
+            <option value="available">Available</option>
+            <option value="reserved">Reserved</option>
+            <option value="occupied">Occupied</option>
+        </select>
+    </div>
+
+    <div class="filter-field">
+        <label for="rent-filter">Maximum monthly rent</label>
+        <select id="rent-filter" name="max_rent">
+            <option value="">Any price</option>
+            <option value="1500">$1,500</option>
+            <option value="2000">$2,000</option>
+            <option value="2500">$2,500</option>
+            <option value="3000">$3,000</option>
+        </select>
+    </div>
+
+    <button type="reset" class="filter-reset">
+        Reset filters
+    </button>
+</form>

@@ -1,0 +1,134 @@
+@use '../abstracts/variables' as v;
+
+.unit-detail-panel {
+    padding: 1.75rem;
+    background: v.$white;
+    border: 1px solid v.$border;
+    border-radius: v.$radius;
+}
+
+.unit-detail-heading {
+    h3 {
+        font-size: 2rem;
+        margin: .75rem 0 .25rem;
+    }
+
+    p {
+        font-size: .85rem;
+        color: v.$muted;
+    }
+}
+
+.unit-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: .3rem .65rem;
+    border-radius: 4px;
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+
+    &.status-available {
+        background: #e0eee1;
+        color: #245334;
+    }
+
+    &.status-reserved {
+        background: #f3e5c4;
+        color: #71511c;
+    }
+
+    &.status-occupied {
+        background: #e5e7ea;
+        color: #42474e;
+    }
+}
+
+.unit-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: v.$pine;
+    margin: 1.5rem 0;
+}
+
+.unit-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .75rem;
+    padding: 1rem 0;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid v.$border;
+    border-bottom: 1px solid v.$border;
+
+    dt {
+        color: v.$muted;
+        font-size: .75rem;
+    }
+
+    dd {
+        margin: .4rem 0 0;
+        font-weight: 600;
+    }
+}
+
+.unit-amenities {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+
+    li {
+        padding: .5rem 0;
+        font-size: .85rem;
+
+        &::before {
+            content: '✓';
+            margin-right: .65rem;
+            color: v.$pine;
+        }
+    }
+}
+
+.inventory-results {
+    margin-top: 2.5rem;
+}
+
+.unit-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.unit-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: 1.25rem;
+    background: v.$white;
+    color: v.$charcoal;
+    border: 1px solid v.$border;
+    border-radius: v.$radius;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    strong {
+        font-size: 1.2rem;
+        color: v.$pine;
+    }
+
+    &[aria-pressed='true'],
+    &:hover {
+        border-color: v.$pine;
+        box-shadow: inset 0 0 0 1px v.$pine;
+    }
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+    background: v.$white;
+    border: 1px solid v.$border;
+    border-radius: v.$radius;
+}
