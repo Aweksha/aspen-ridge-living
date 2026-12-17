@@ -31,3 +31,14 @@ function aspen_register_unit_post_type(): void
 }
 
 add_action('init', 'aspen_register_unit_post_type');
+
+/**
+ * Use the classic editor for structured apartment inventory.
+ */
+add_filter('use_block_editor_for_post_type', function ($use_block_editor, $post_type) {
+    if ($post_type === 'unit') {
+        return false;
+    }
+
+    return $use_block_editor;
+}, 10, 2);
