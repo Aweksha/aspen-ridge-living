@@ -1,14 +1,14 @@
 import { fetchUnits } from './api.js';
 import { filterUnits } from './filters.js';
 import { renderFloorMap } from './floor-map.js';
+import {
+    bedroomLabel,
+    currency,
+    isSafeUrl,
+    statusLabel
+} from './format.js';
 
 const explorer = document.querySelector('#apartment-explorer');
-
-const currency = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0
-});
 
 function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -19,13 +19,12 @@ function element(tag, className, text) {
     return node;
 }
 
-function isSafeUrl(value) {
-    try {
-        const url = new URL(value, window.location.origin);
-        return url.protocol === 'http:' || url.protocol === 'https:';
-    } catch {
-        return false;
-    }
+function button(className, text, onClick) {
+    const node = element('button', className, text);
+    node.type = 'button';
+    node.addEventListener('click', onClick);
+
+    return node;
 }
 
 function unitLink(unit, className, text) {
@@ -37,7 +36,7 @@ function unitLink(unit, className, text) {
     return link;
 }
 
-async function initializeExplorer() {
+function initializeExplorer() {
     const form = document.querySelector('#unit-filters');
     const map = document.querySelector('#map-units');
     const details = document.querySelector('#unit-details');
@@ -47,18 +46,62 @@ async function initializeExplorer() {
     const floorButtons = explorer.querySelectorAll('[data-floor]');
 
     const state = {
+        status: 'loading',
         units: [],
         floor: 1,
         selected: null
     };
 
-    function renderDetails(unit) {
+    function currentFilters() {
+        return Object.fromEntries(new FormData(form));
+    }
+
+    function setFloor(floor) {
+        state.floor = floor;
+        state.selected = null;
+        render();
+    }
+
+    function selectUnit(unit, focusMap = false) {
+        state.selected = unit;
+        render();
+
+        if (focusMap) {
+            map.querySelector('.is-selected')?.focus();
+        }
+    }
+
+    function renderFloorPlan(unit) {
+        if (!unit.floor_plan_image || !isSafeUrl(unit.floor_plan_image)) {
+            return null;
+        }
+
+        const figure = element('figure', 'unit-detail-plan');
+        const image = element('img');
+
+        image.src = unit.floor_plan_image;
+        image.alt = unit.floor_plan_alt ||
+            `Illustrative floor plan for Unit ${unit.unit_number}`;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+
+        figure.append(
+            image,
+            element('figcaption', '', 'Illustrative layout. Not drawn to scale.')
+        );
+
+        return figure;
+    }
+
+    function renderDetails(unit, matchingCount) {
         details.replaceChildren();
 
         if (!unit) {
             details.append(
                 element('h3', '', 'No apartment selected'),
-                element('p', '', 'Choose a matching apartment.')
+                element('p', '', matchingCount === 0
+                    ? `Nothing on Floor ${state.floor} matches your filters yet.`
+                    : 'Choose a matching apartment on the map.')
             );
             return;
         }
@@ -67,7 +110,7 @@ async function initializeExplorer() {
 
         heading.append(
             element('span', `unit-badge status-${unit.availability}`,
-                unit.availability),
+                statusLabel(unit.availability)),
             element('h3', '', `Unit ${unit.unit_number}`),
             element('p', '', `Building A · Floor ${unit.floor}`)
         );
@@ -98,9 +141,12 @@ async function initializeExplorer() {
             amenities.append(element('li', '', amenity));
         });
 
+        details.append(heading, price);
+
+        const plan = renderFloorPlan(unit);
+        if (plan) details.append(plan);
+
         details.append(
-            heading,
-            price,
             specs,
             element('h4', '', 'Apartment features'),
             amenities
@@ -112,26 +158,39 @@ async function initializeExplorer() {
         if (link) details.append(link);
     }
 
-    function selectUnit(unit, focusMap = false) {
-        state.selected = unit;
-        render();
+    function renderEmpty(filters) {
+        const otherFloor = state.floor === 1 ? 2 : 1;
+        const otherMatches = filterUnits(state.units, otherFloor, filters).length;
 
-        if (focusMap) {
-            const selectedShape =
-                map.querySelector('.is-selected');
+        const box = element('div', 'explorer-message');
+        const actions = element('div', 'explorer-message-actions');
 
-            selectedShape?.focus();
+        actions.append(
+            button('button button-outline', 'Reset filters', () => form.reset())
+        );
+
+        if (otherMatches > 0) {
+            actions.append(button('button',
+                `See ${otherMatches} on Floor ${otherFloor}`,
+                () => setFloor(otherFloor)));
         }
+
+        box.append(
+            element('h4', '', 'No apartments match'),
+            element('p', '', otherMatches > 0
+                ? `Nothing on Floor ${state.floor} fits these filters, but Floor ${otherFloor} has ${otherMatches}.`
+                : 'No apartment in the building fits these filters. Try a higher budget or fewer filters.'),
+            actions
+        );
+
+        results.replaceChildren(box);
     }
 
-    function renderResults(units) {
+    function renderResults(units, filters) {
         results.replaceChildren();
 
         if (!units.length) {
-            results.append(
-                element('p', 'empty-state',
-                    'No apartments match your filters. Try another floor or reset your filters.')
-            );
+            renderEmpty(filters);
             return;
         }
 
@@ -147,15 +206,9 @@ async function initializeExplorer() {
             select.append(
                 element('span',
                     `unit-badge status-${unit.availability}`,
-                    unit.availability),
-
+                    statusLabel(unit.availability)),
                 element('strong', '', `Unit ${unit.unit_number}`),
-
-                element('span', '',
-                    unit.bedrooms === 0
-                        ? 'Studio'
-                        : `${unit.bedrooms} bedrooms`),
-
+                element('span', '', bedroomLabel(unit.bedrooms)),
                 element('span', '',
                     `${currency.format(unit.monthly_rent)} / month`)
             );
@@ -179,19 +232,15 @@ async function initializeExplorer() {
     }
 
     function render() {
-        const filters = Object.fromEntries(
-            new FormData(form)
-        );
+        if (state.status !== 'ready') return;
+
+        const filters = currentFilters();
 
         const floorUnits = state.units.filter(
             unit => Number(unit.floor) === state.floor
         );
 
-        const matching = filterUnits(
-            state.units,
-            state.floor,
-            filters
-        );
+        const matching = filterUnits(state.units, state.floor, filters);
 
         if (!matching.some(unit => unit.id === state.selected?.id)) {
             state.selected = matching[0] || null;
@@ -200,11 +249,11 @@ async function initializeExplorer() {
         floorTitle.textContent = `Floor ${state.floor}`;
 
         count.textContent =
-            `${matching.length} of ${floorUnits.length} apartments match`;
+            `${matching.length} of ${floorUnits.length} apartments on Floor ${state.floor} match`;
 
-        floorButtons.forEach(button => {
-            button.setAttribute('aria-pressed',
-                String(Number(button.dataset.floor) === state.floor));
+        floorButtons.forEach(floorButton => {
+            floorButton.setAttribute('aria-pressed',
+                String(Number(floorButton.dataset.floor) === state.floor));
         });
 
         renderFloorMap(
@@ -215,15 +264,97 @@ async function initializeExplorer() {
             unit => selectUnit(unit, true)
         );
 
-        renderDetails(state.selected);
-        renderResults(matching);
+        renderDetails(state.selected, matching.length);
+        renderResults(matching, filters);
     }
 
-    floorButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            state.floor = Number(button.dataset.floor);
-            state.selected = null;
+    function renderLoading() {
+        state.status = 'loading';
+        explorer.setAttribute('aria-busy', 'true');
+        explorer.classList.add('is-loading');
+        count.textContent = 'Loading apartments…';
+        map.replaceChildren();
+
+        const skeleton = element('div', 'skeleton');
+        skeleton.setAttribute('aria-hidden', 'true');
+        skeleton.append(
+            element('span', 'skeleton-line is-short'),
+            element('span', 'skeleton-line is-title'),
+            element('span', 'skeleton-line'),
+            element('span', 'skeleton-block')
+        );
+        details.replaceChildren(skeleton);
+
+        results.replaceChildren(...Array.from({ length: 3 }, () => {
+            const card = element('div', 'unit-result is-skeleton');
+            card.setAttribute('aria-hidden', 'true');
+            return card;
+        }));
+    }
+
+    function renderError(restoreFocus) {
+        state.status = 'error';
+        explorer.removeAttribute('aria-busy');
+        explorer.classList.remove('is-loading');
+        count.textContent = 'Apartment inventory could not be loaded.';
+        map.replaceChildren();
+        results.replaceChildren();
+
+        const box = element('div', 'explorer-message is-error');
+        box.setAttribute('role', 'alert');
+
+        const actions = element('div', 'explorer-message-actions');
+        const retry = button('button', 'Try again', load);
+        actions.append(retry);
+
+        box.append(
+            element('h3', '', 'Apartment availability could not load'),
+            element('p', '',
+                'We could not load the apartment inventory. Check your connection and try again.'),
+            actions
+        );
+
+        details.replaceChildren(box);
+        if (restoreFocus) retry.focus({ preventScroll: true });
+    }
+
+    async function load() {
+        // Keep focus on the retry button when a retry fails again.
+        const retrying = details.contains(document.activeElement);
+
+        renderLoading();
+
+        try {
+            const units = await fetchUnits(explorer.dataset.api);
+
+            state.units = units;
+            state.status = 'ready';
+            explorer.removeAttribute('aria-busy');
+            explorer.classList.remove('is-loading');
+
+            // Unit pages link back with ?apartment=101 to reopen that unit.
+            // (?unit= is reserved: WordPress treats it as a unit post query.)
+            const requested = new URLSearchParams(window.location.search)
+                .get('apartment');
+            const initial = units.find(
+                unit => unit.unit_number === requested
+            );
+
+            if (initial) {
+                state.floor = Number(initial.floor);
+                state.selected = initial;
+            }
+
             render();
+        } catch (error) {
+            console.error(error);
+            renderError(retrying);
+        }
+    }
+
+    floorButtons.forEach(floorButton => {
+        floorButton.addEventListener('click', () => {
+            setFloor(Number(floorButton.dataset.floor));
         });
     });
 
@@ -237,31 +368,7 @@ async function initializeExplorer() {
         requestAnimationFrame(render);
     });
 
-    try {
-        state.units = await fetchUnits(explorer.dataset.api);
-
-        // Unit pages link back with ?unit=101 to reopen that apartment.
-        const requested = new URLSearchParams(window.location.search)
-            .get('unit');
-        const initial = state.units.find(
-            unit => unit.unit_number === requested
-        );
-
-        if (initial) {
-            state.floor = Number(initial.floor);
-            state.selected = initial;
-        }
-
-        render();
-    } catch (error) {
-        count.textContent = 'Apartment inventory could not be loaded.';
-
-        details.replaceChildren(
-            element('p', '', 'Please refresh the page to try again.')
-        );
-
-        console.error(error);
-    }
+    load();
 }
 
 if (explorer) {

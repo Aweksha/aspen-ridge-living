@@ -1,16 +1,56 @@
 @use '../abstracts/variables' as *;
 
 .site-footer {
+    padding: 56px clamp(24px, 6vw, 100px) 32px;
     background: $pine;
     color: $ivory;
-    padding: 48px clamp(24px, 6vw, 100px);
 
-    p {
-        margin-bottom: 8px;
+    .site-logo {
+        color: $ivory;
     }
 
-    p:last-child {
-        font-size: 0.8rem;
-        opacity: 0.8;
+    a:focus-visible {
+        outline-color: $ivory;
+        box-shadow: none;
     }
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px;
+    max-width: $container;
+    margin: 0 auto;
+}
+
+.footer-brand p {
+    margin: 12px 0 0 52px;
+    opacity: .85;
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 28px;
+
+    a {
+        padding: 4px 0;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+    }
+}
+
+.footer-note {
+    max-width: $container;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(247, 245, 239, .2);
+    font-size: .8rem;
+    opacity: .85;
 }

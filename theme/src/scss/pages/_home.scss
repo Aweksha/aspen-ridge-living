@@ -1,54 +1,235 @@
 @use '../abstracts/variables' as *;
 
+// Shared section rhythm: content is capped at the container width.
+%section {
+    padding-block: clamp(56px, 8vw, 110px);
+    padding-inline: max(clamp(20px, 6vw, 80px), calc((100% - #{$container}) / 2));
+}
+
+.eyebrow {
+    margin-bottom: 12px;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: $muted;
+}
+
+.section-intro {
+    max-width: 720px;
+    margin-bottom: 2rem;
+
+    h2 {
+        margin-bottom: 16px;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+        color: $muted;
+    }
+}
+
+// Hero ----------------------------------------------------------------------
+
 .hero {
-    min-height: 72vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: clamp(48px, 8vw, 120px);
-    background: linear-gradient(
-        125deg,
-        $pine 0%,
-        #3B5144 60%,
-        #596B55 100%
-    );
+    @extend %section;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+    min-height: clamp(520px, 78vh, 760px);
+    background: linear-gradient(125deg, $pine 0%, #3B5144 60%, #596B55 100%);
     color: $ivory;
 
     h1 {
-        max-width: 850px;
+        max-width: 12ch;
+        margin-bottom: 20px;
     }
 
     p {
-        max-width: 580px;
+        max-width: 520px;
+        font-size: 1.1rem;
     }
 
-    p:first-child {
-        text-transform: uppercase;
-        letter-spacing: 0.2em;
-        font-size: 0.8rem;
+    .eyebrow {
+        color: $ivory;
+        opacity: .85;
     }
 
-    .button {
-        margin-top: 12px;
+    a:focus-visible {
+        outline-color: $ivory;
+        box-shadow: none;
     }
 }
 
-#apartments,
-#amenities,
-#contact {
-    padding: clamp(48px, 7vw, 100px)
-             clamp(24px, 8vw, 120px);
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 12px;
 }
+
+.hero-link {
+    color: $ivory;
+    font-weight: 600;
+    text-underline-offset: 6px;
+}
+
+.hero-art {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    justify-self: end;
+    border-radius: $radius;
+    overflow: hidden;
+}
+
+// Apartments ------------------------------------------------------------------
 
 #apartments {
+    @extend %section;
     background: $ivory;
 }
 
-#amenities {
+// Amenities -------------------------------------------------------------------
+
+.amenities {
+    @extend %section;
     background: #E8EBE2;
 }
 
-#contact {
+.amenities-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.amenity-panel,
+.community-card,
+.contact-card {
+    padding: 1.75rem;
     background: $white;
+    border: 1px solid $border;
+    border-radius: $radius;
+
+    h3 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+    }
+}
+
+.feature-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid $border;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    .icon {
+        width: 20px;
+        height: 20px;
+        color: $pine;
+    }
+
+    .feature-name {
+        font-weight: 500;
+    }
+
+    .feature-count {
+        font-size: .85rem;
+        color: $muted;
+    }
+}
+
+.community-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.community-card {
+    .icon {
+        margin-bottom: 16px;
+        color: $bronze;
+    }
+
+    p {
+        margin: 0;
+        color: $muted;
+    }
+}
+
+// Contact ---------------------------------------------------------------------
+
+.contact {
+    @extend %section;
+    background: $white;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: start;
+}
+
+.contact-cards {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.contact-card {
+    background: $ivory;
+
+    p {
+        color: $muted;
+    }
+}
+
+// Responsive ------------------------------------------------------------------
+
+@media (max-width: $breakpoint-tablet) {
+    .hero,
+    .amenities-layout,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 0;
+    }
+
+    .hero-art {
+        justify-self: start;
+        max-width: 520px;
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
+    .community-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .amenity-panel,
+    .community-card,
+    .contact-card {
+        padding: 1.25rem;
+    }
 }

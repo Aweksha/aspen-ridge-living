@@ -15,7 +15,7 @@
         </div>
 
         <p id="inventory-count" role="status">
-            Loading apartments...
+            Loading apartments…
         </p>
     </div>
 
@@ -35,6 +35,10 @@
                 <span><i class="legend-occupied"></i>Occupied</span>
             </div>
 
+            <div class="map-scroll"
+                 tabindex="0"
+                 role="region"
+                 aria-label="Floor map (scrolls sideways on small screens)">
             <svg id="building-map"
                  viewBox="0 0 800 480"
                  role="group"
@@ -60,9 +64,11 @@
                     <text x="732" y="245">LIFT</text>
                 </g>
             </svg>
+            </div>
 
             <p class="map-note">
                 Conceptual building layout. Not drawn to scale.
+                <span class="map-scroll-hint">Swipe sideways to see the whole floor.</span>
             </p>
         </div>
 

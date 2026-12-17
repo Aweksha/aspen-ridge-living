@@ -4,13 +4,42 @@ defined('ABSPATH') || exit;
 
 $context = \Timber\Timber::context();
 
+$unit_count = post_type_exists('unit')
+    ? (int) wp_count_posts('unit')->publish
+    : 0;
+
 $context['property'] = [
     'name' => 'Aspen Ridge Living',
     'location' => 'Denver, Colorado',
     'tagline' => 'Elevated living. Naturally connected.',
     'description' => 'Discover thoughtfully designed apartment homes inspired by the beauty of Colorado.',
-    'total_units' => 12,
-    'total_floors' => 2
+    'total_units' => $unit_count,
+    'total_floors' => 2,
+];
+
+$context['features'] = aspen_home_features($unit_count);
+
+$context['community'] = [
+    [
+        'icon' => 'terrace',
+        'title' => 'Rooftop terrace',
+        'text' => 'Shared seating and grills facing the Front Range.',
+    ],
+    [
+        'icon' => 'fitness',
+        'title' => 'Fitness studio',
+        'text' => 'A bright studio with cardio and strength equipment.',
+    ],
+    [
+        'icon' => 'bike',
+        'title' => 'Secure bike room',
+        'text' => 'Indoor storage with a repair stand and air pump.',
+    ],
+    [
+        'icon' => 'paw',
+        'title' => 'Pet wash station',
+        'text' => 'Every home is pet friendly, with a wash station by the side door.',
+    ],
 ];
 
 \Timber\Timber::render('front-page.twig', $context);

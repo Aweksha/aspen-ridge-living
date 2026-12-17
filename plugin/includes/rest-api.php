@@ -97,6 +97,11 @@ function aspen_serialize_unit(int $post_id): array
                 $image_id, 'large'
             ) ?: null)
             : null,
+        'floor_plan_alt' => $image_id
+            ? (trim((string) get_post_meta(
+                $image_id, '_wp_attachment_image_alt', true
+            )) ?: null)
+            : null,
         'permalink' => get_permalink($post_id),
     ];
 }

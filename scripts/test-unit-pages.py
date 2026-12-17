@@ -55,8 +55,11 @@ def check(unit, previous, following):
     ]
     errors += [f'missing "{item}"' for item in expected if item not in text]
 
-    if f"?unit={unit['unit_number']}#apartments" not in main:
+    map_link = re.search(r'href="([^"]*[?&]apartment=' + unit['unit_number'] + r'#apartments)"', main)
+    if not map_link:
         errors.append('missing floor map link')
+    elif fetch(html.unescape(map_link.group(1)))[0] != 200:
+        errors.append('floor map link does not load')
 
     if previous and f"Previous {previous['title']}" not in text:
         errors.append('wrong previous link')

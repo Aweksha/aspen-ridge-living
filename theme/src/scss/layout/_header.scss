@@ -1,28 +1,44 @@
 @use '../abstracts/variables' as *;
 
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: $font-heading;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: $pine;
+    text-decoration: none;
+
+    .logo-mark {
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+    }
+
+    .logo-snow {
+        fill: $bronze;
+    }
+}
+
 .site-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    padding: 24px clamp(20px, 5vw, 80px);
+    gap: 16px 24px;
+    padding: 20px clamp(20px, 5vw, 80px);
     background: $ivory;
     border-bottom: 1px solid $border;
-
-    .site-logo {
-        font-family: $font-heading;
-        font-size: 1.65rem;
-        color: $pine;
-        text-decoration: none;
-    }
 
     nav {
         display: flex;
         flex-wrap: wrap;
-        gap: 28px;
+        gap: 8px 28px;
 
         a {
-            font-size: 0.9rem;
+            padding: 6px 0;
+            font-size: 0.95rem;
             font-weight: 500;
             text-decoration: none;
 
@@ -34,13 +50,96 @@
     }
 }
 
+.nav-toggle {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 14px;
+    background: transparent;
+    color: $pine;
+    border: 1px solid $pine;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-toggle-icon,
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    transition: transform $transition, opacity $transition;
+}
+
+.nav-toggle-icon {
+    position: relative;
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+    }
+
+    &::before { top: -6px; }
+    &::after { top: 6px; }
+}
+
+.is-nav-open .nav-toggle-icon {
+    background: transparent;
+
+    &::before { transform: translateY(6px) rotate(45deg); }
+    &::after { transform: translateY(-6px) rotate(-45deg); }
+}
+
 @media (max-width: $breakpoint-mobile) {
     .site-header {
-        flex-direction: column;
-        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 16px;
+
+        .site-logo {
+            gap: 10px;
+            font-size: 1.2rem;
+
+            .logo-mark {
+                width: 34px;
+                height: 34px;
+            }
+        }
 
         nav {
-            gap: 16px;
+            gap: 4px 20px;
+        }
+    }
+
+    .site-header.has-nav-toggle {
+        flex-wrap: wrap;
+
+        .nav-toggle {
+            display: inline-flex;
+            padding: 8px 12px;
+        }
+
+        nav {
+            display: none;
+            flex-basis: 100%;
+            flex-direction: column;
+            gap: 0;
+            padding-top: 8px;
+            border-top: 1px solid $border;
+
+            a {
+                padding: 12px 0;
+                font-size: 1.05rem;
+                border-bottom: 1px solid $border;
+            }
+        }
+
+        &.is-nav-open nav {
+            display: flex;
         }
     }
 }

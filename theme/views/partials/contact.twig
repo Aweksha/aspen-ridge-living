@@ -1,0 +1,37 @@
+<section id="contact" class="contact" aria-labelledby="contact-heading">
+    <div class="contact-layout">
+        <div class="section-intro">
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-heading">A fictional community, built as a portfolio project</h2>
+            <p>
+                Aspen Ridge Living does not exist. There is no leasing
+                office, and this site does not accept applications, tour
+                requests or enquiries. Prices and availability are sample
+                data.
+            </p>
+        </div>
+
+        <div class="contact-cards">
+            <div class="contact-card">
+                <h3>Explore the homes</h3>
+                <p>Browse both floors of Building A on the interactive map.</p>
+                <a class="button" href="#apartments">View apartments</a>
+            </div>
+
+            {% if project.repository %}
+                <div class="contact-card">
+                    <h3>Read the source</h3>
+                    <p>
+                        Custom WordPress theme and plugin with Timber, ACF,
+                        a REST API and a vanilla JavaScript map.
+                    </p>
+                    <a class="button button-outline"
+                       href="{{ project.repository }}"
+                       rel="noopener">
+                        View on GitHub
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

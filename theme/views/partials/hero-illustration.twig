@@ -1,0 +1,55 @@
+{# Original decorative illustration: Front Range peaks, aspens and Building A. #}
+<svg class="hero-art" viewBox="0 0 640 480"
+     aria-hidden="true" focusable="false">
+    <rect width="640" height="480" fill="#F7F5EF" opacity=".06"/>
+    <circle cx="468" cy="118" r="54" fill="#B89565" opacity=".9"/>
+
+    <path d="M0 330 L92 222 L150 268 L240 148 L318 236 L392 182 L468 258 L560 168 L640 246 V480 H0 Z"
+          fill="#596B55"/>
+    <path d="M240 148 L263 178 L251 172 L240 186 L229 171 L216 179 Z" fill="#F7F5EF"/>
+    <path d="M560 168 L582 196 L571 191 L560 204 L549 190 L538 196 Z" fill="#F7F5EF"/>
+    <path d="M92 222 L110 244 L100 240 L92 250 L84 240 L74 244 Z" fill="#F7F5EF"/>
+
+    <path d="M0 362 L118 292 L200 332 L300 272 L404 330 L500 292 L640 352 V480 H0 Z"
+          fill="#78866B"/>
+
+    <rect y="418" width="640" height="62" fill="#3B5144"/>
+
+    <g class="hero-art-building">
+        <rect x="188" y="314" width="284" height="10" fill="#E8EBE2"/>
+        <rect x="196" y="324" width="268" height="96" fill="#F7F5EF"/>
+        {% for row in 0..1 %}
+            {% for col in 0..6 %}
+                {% if row == 1 and col == 3 %}
+                    <rect x="318" y="372" width="22" height="46" fill="#243D32"/>
+                {% else %}
+                    <rect x="{{ 210 + col * 36 }}" y="{{ 336 + row * 40 }}"
+                          width="22" height="24"
+                          fill="{{ (row + col) % 3 == 0 ? '#B89565' : '#243D32' }}"/>
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+    </g>
+
+    {% set trees = [
+        { x: 64,  h: 150, c: '#C9A86A' },
+        { x: 104, h: 120, c: '#A9B79A' },
+        { x: 140, h: 138, c: '#C9A86A' },
+        { x: 512, h: 128, c: '#A9B79A' },
+        { x: 552, h: 158, c: '#C9A86A' },
+        { x: 592, h: 118, c: '#A9B79A' }
+    ] %}
+    {% for tree in trees %}
+        <g>
+            <rect x="{{ tree.x - 3 }}" y="{{ 420 - tree.h * 0.55 }}"
+                  width="6" height="{{ tree.h * 0.55 }}" fill="#F7F5EF"/>
+            <rect x="{{ tree.x - 3 }}" y="{{ 420 - tree.h * 0.35 }}"
+                  width="4" height="2" fill="#252824"/>
+            <rect x="{{ tree.x - 1 }}" y="{{ 420 - tree.h * 0.2 }}"
+                  width="4" height="2" fill="#252824"/>
+            <ellipse cx="{{ tree.x }}" cy="{{ 420 - tree.h * 0.7 }}"
+                     rx="{{ tree.h * 0.17 }}" ry="{{ tree.h * 0.3 }}"
+                     fill="{{ tree.c }}"/>
+        </g>
+    {% endfor %}
+</svg>

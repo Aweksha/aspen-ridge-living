@@ -2,33 +2,40 @@
 
 {% block content %}
 
-<section class="hero">
-    <p>{{ property.location }}</p>
-    <h1>{{ property.tagline }}</h1>
-    <p>{{ property.description }}</p>
+<section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+        <p class="eyebrow">{{ property.location }}</p>
+        <h1 id="hero-heading">{{ property.tagline }}</h1>
+        <p>{{ property.description }}</p>
 
-    <a href="#apartments" class="button">
-        Explore Apartments
-    </a>
+        <div class="hero-actions">
+            <a href="#apartments" class="button">
+                Explore apartments
+            </a>
+            <a href="#amenities" class="hero-link">
+                See amenities
+            </a>
+        </div>
+    </div>
+
+    {% include 'partials/hero-illustration.twig' %}
 </section>
 
-<section id="apartments">
-    <h2>Find Your Next Home</h2>
-    <p>
-        Explore {{ property.total_units }} apartment homes
-        across {{ property.total_floors }} floors.
-    </p>
+<section id="apartments" aria-labelledby="apartments-heading">
+    <div class="section-intro">
+        <p class="eyebrow">Apartments</p>
+        <h2 id="apartments-heading">Find your next home</h2>
+        <p>
+            Explore {{ property.total_units }} apartment homes
+            across {{ property.total_floors }} floors. Filter by size,
+            availability and budget, then select a home on the map.
+        </p>
+    </div>
     {% include 'partials/floor-map.twig' %}
 </section>
 
-<section id="amenities">
-    <h2>Designed Around Your Lifestyle</h2>
-    <p>Discover our community amenities.</p>
-</section>
+{% include 'partials/amenities.twig' %}
 
-<section id="contact">
-    <h2>Discover Aspen Ridge Living</h2>
-    <p>Denver, Colorado</p>
-</section>
+{% include 'partials/contact.twig' %}
 
 {% endblock %}

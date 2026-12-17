@@ -4,6 +4,7 @@ defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/inc/unit-view.php';
+require_once __DIR__ . '/inc/home-view.php';
 
 \Timber\Timber::init();
 \Timber\Timber::$dirname = ['views'];
@@ -67,3 +68,49 @@ function aspen_enqueue_explorer(): void
 }
 
 add_action('wp_enqueue_scripts', 'aspen_enqueue_explorer');
+
+function aspen_enqueue_navigation(): void
+{
+    $path = get_theme_file_path('/assets/js/navigation.js');
+
+    if (!file_exists($path)) {
+        return;
+    }
+
+    wp_enqueue_script_module(
+        'aspen-navigation',
+        get_theme_file_uri('/assets/js/navigation.js'),
+        [],
+        (string) filemtime($path)
+    );
+}
+
+add_action('wp_enqueue_scripts', 'aspen_enqueue_navigation');
+
+/**
+ * Theme favicon, unless a Site Icon has been set in the Customizer.
+ */
+function aspen_favicon(): void
+{
+    if (has_site_icon()) {
+        return;
+    }
+
+    printf(
+        '<link rel="icon" href="%s" type="image/svg+xml">' . "\n",
+        esc_url(get_theme_file_uri('/assets/images/favicon.svg'))
+    );
+}
+
+add_action('wp_head', 'aspen_favicon');
+
+/**
+ * Values shared by every template.
+ */
+add_filter('timber/context', function (array $context): array {
+    $context['project'] = [
+        'repository' => 'https://github.com/Aweksha/aspen-ridge-living',
+    ];
+
+    return $context;
+});

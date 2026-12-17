@@ -1,10 +1,19 @@
 <header class="site-header">
-    <a href="{{ site.url }}" class="site-logo">
-        Aspen Ridge Living
+    <a href="{{ site.url }}/" class="site-logo">
+        {% include 'partials/logo-mark.twig' %}
+        <span>Aspen Ridge Living</span>
     </a>
 
-    <nav aria-label="Primary navigation">
-        <a href="{{ site.url }}">Home</a>
+    <button type="button"
+            class="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+    </button>
+
+    <nav id="primary-nav" aria-label="Primary navigation">
+        <a href="{{ site.url }}/">Home</a>
         <a href="{{ site.url }}/#apartments">Apartments</a>
         <a href="{{ site.url }}/#amenities">Amenities</a>
         <a href="{{ site.url }}/#contact">Contact</a>

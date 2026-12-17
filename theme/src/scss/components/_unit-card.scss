@@ -96,7 +96,7 @@
 
 .unit-results {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
     gap: 1rem;
     margin-top: 1rem;
 }
@@ -161,4 +161,127 @@
     background: v.$white;
     border: 1px solid v.$border;
     border-radius: v.$radius;
+}
+
+// Floor plan preview in the selected-apartment panel.
+.unit-detail-plan {
+    margin: 0 0 1.25rem;
+
+    img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        background: v.$ivory;
+        border: 1px solid v.$border;
+        border-radius: 4px;
+    }
+
+    figcaption {
+        margin-top: .4rem;
+        font-size: .75rem;
+        color: v.$muted;
+    }
+}
+
+// Loading, empty and error states.
+.explorer-message {
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+    background: v.$white;
+    border: 1px solid v.$border;
+    border-left: 4px solid v.$sage;
+    border-radius: v.$radius;
+
+    h3,
+    h4 {
+        font-size: 1.2rem;
+        margin-bottom: .5rem;
+    }
+
+    p {
+        color: v.$muted;
+    }
+
+    &.is-error {
+        border-left-color: #a5483a;
+    }
+}
+
+.explorer-message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.unit-detail-panel .explorer-message {
+    padding: 0;
+    border: 0;
+}
+
+.unit-detail-panel .explorer-message.is-error {
+    padding-left: 1rem;
+    border-left: 4px solid #a5483a;
+    border-radius: 0;
+}
+
+@keyframes aspen-pulse {
+    50% { opacity: .45; }
+}
+
+.skeleton {
+    display: grid;
+    gap: .75rem;
+}
+
+.skeleton-line,
+.skeleton-block,
+.unit-result.is-skeleton {
+    background: #eceee8;
+    border-radius: 4px;
+    animation: aspen-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-line {
+    display: block;
+    height: 14px;
+
+    &.is-short { width: 30%; }
+    &.is-title { width: 60%; height: 28px; }
+}
+
+.skeleton-block {
+    display: block;
+    height: 160px;
+}
+
+.unit-result.is-skeleton {
+    min-height: 170px;
+    border-color: transparent;
+}
+
+.is-loading .floor-selector,
+.is-loading .unit-filters {
+    opacity: .6;
+    pointer-events: none;
+}
+
+@media (max-width: v.$breakpoint-mobile) {
+    .unit-detail-panel {
+        padding: 1.25rem;
+    }
+
+    .unit-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+    }
+
+    .unit-result-select {
+        padding: 1rem;
+        gap: .4rem;
+        font-size: .9rem;
+    }
+
+    .unit-result-link {
+        padding: .75rem 1rem;
+    }
 }

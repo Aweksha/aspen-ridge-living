@@ -1,3 +1,5 @@
+import { bedroomLabel, currency } from './format.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const positions = [
@@ -59,8 +61,8 @@ export function renderFloorMap(
             'aria-pressed': String(selected),
             'aria-label':
                 `Unit ${unit.unit_number}, ${unit.availability}, ` +
-                `${unit.bedrooms} bedrooms, ` +
-                `${unit.monthly_rent} dollars per month`
+                `${bedroomLabel(unit.bedrooms)}, ` +
+                `${currency.format(unit.monthly_rent)} per month`
         });
 
         group.append(

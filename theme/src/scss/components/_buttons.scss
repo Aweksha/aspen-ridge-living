@@ -28,3 +28,14 @@
         background: $white;
     }
 }
+
+.button-outline {
+    background: transparent;
+    color: $pine;
+    border-color: $pine;
+
+    &:hover {
+        background: $pine;
+        color: $white;
+    }
+}

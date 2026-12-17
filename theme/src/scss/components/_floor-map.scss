@@ -85,6 +85,7 @@
 }
 
 .map-panel {
+    min-width: 0;
     padding: 1.5rem;
     background: v.$white;
     border: 1px solid v.$border;
@@ -137,6 +138,19 @@
     display: block;
     width: 100%;
     height: auto;
+}
+
+.map-scroll {
+    border-radius: 4px;
+
+    &:focus-visible {
+        outline: 3px solid v.$pine;
+        outline-offset: 4px;
+    }
+}
+
+.map-scroll-hint {
+    display: none;
 }
 
 .building-outline {
@@ -241,17 +255,42 @@
     }
 
     .explorer-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
 @media (max-width: v.$breakpoint-mobile) {
     .unit-filters {
         grid-template-columns: 1fr;
+        padding: 1.25rem;
     }
 
     .map-panel {
-        padding: .75rem;
+        padding: 1rem;
+    }
+
+    // Keep unit labels legible: the map keeps a minimum width and scrolls.
+    .map-scroll {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #building-map {
+        min-width: 560px;
+    }
+
+    .map-scroll-hint {
+        display: block;
+        margin-top: .25rem;
+    }
+
+    .floor-selector {
+        width: 100%;
+
+        button {
+            flex: 1;
+        }
     }
 }
 

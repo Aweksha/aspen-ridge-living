@@ -199,7 +199,7 @@ function aspen_unit_view(int $post_id): array
         'amenities' => is_wp_error($terms) ? [] : $terms,
         'floor_plan' => aspen_unit_floor_plan($post_id, $title),
         'map_url' => $number
-            ? add_query_arg('unit', $number, home_url('/')) . '#apartments'
+            ? add_query_arg('apartment', $number, home_url('/')) . '#apartments'
             : home_url('/#apartments'),
         'neighbors' => aspen_unit_neighbors($post_id),
     ];

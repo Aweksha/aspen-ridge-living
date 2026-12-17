@@ -1,5 +1,25 @@
 <footer class="site-footer">
-    <p>&copy; {{ "now"|date("Y") }} Aspen Ridge Living</p>
-    <p>Denver, Colorado</p>
-    <p>Fictional property. Portfolio demonstration.</p>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <a href="{{ site.url }}/" class="site-logo">
+                {% include 'partials/logo-mark.twig' %}
+                <span>Aspen Ridge Living</span>
+            </a>
+            <p>Denver, Colorado</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="{{ site.url }}/#apartments">Apartments</a>
+            <a href="{{ site.url }}/#amenities">Amenities</a>
+            <a href="{{ site.url }}/#contact">Contact</a>
+            {% if project.repository %}
+                <a href="{{ project.repository }}" rel="noopener">Source code</a>
+            {% endif %}
+        </nav>
+    </div>
+
+    <p class="footer-note">
+        &copy; {{ "now"|date("Y") }} Aspen Ridge Living. A fictional property
+        for a portfolio demonstration. No applications are accepted.
+    </p>
 </footer>
