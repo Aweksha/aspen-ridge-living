@@ -215,9 +215,41 @@ class Page {
     }
 }
 
-/** Fetch JSON from the site's REST API. */
+/**
+ * Fetch JSON from the site's REST API.
+ *
+ * For a static export, set API_URL to its api/units.json snapshot. The
+ * snapshot has no server, so filters are applied here with the rules
+ * documented in docs/api.md.
+ */
 export async function api(path) {
+    if (process.env.API_URL) return staticApi(path);
+
     const response = await fetch(`${BASE_URL}/wp-json/aspen/v1${path}`);
     if (!response.ok) throw new Error(`API ${path}: HTTP ${response.status}`);
     return response.json();
+}
+
+async function staticApi(path) {
+    const response = await fetch(process.env.API_URL);
+    if (!response.ok) throw new Error(`API snapshot: HTTP ${response.status}`);
+
+    const { units } = await response.json();
+    const url = new URL(path, 'http://snapshot');
+    const single = url.pathname.match(/^\/units\/(\d{3})$/);
+
+    if (single) {
+        const unit = units.find(u => u.unit_number === single[1]);
+        if (!unit) throw new Error(`API ${path}: HTTP 404`);
+        return unit;
+    }
+
+    const q = url.searchParams;
+    const matches = units.filter(unit =>
+        (!q.has('floor') || unit.floor === Number(q.get('floor'))) &&
+        (!q.has('bedrooms') || unit.bedrooms === Number(q.get('bedrooms'))) &&
+        (!q.has('availability') || unit.availability === q.get('availability')) &&
+        (!q.has('max_rent') || unit.monthly_rent <= Number(q.get('max_rent'))));
+
+    return { count: matches.length, units: matches };
 }

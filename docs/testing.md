@@ -17,6 +17,21 @@ Chrome from `/Applications/Google Chrome.app` unless `CHROME_PATH` is set.
 
 The API and unit page suites expect the seeded data set (12 units).
 
+### Testing the static demo
+
+The static export has no PHP, so its API is the snapshot `api/units.json`.
+Pass that URL and the unit page and browser suites work against it:
+
+```bash
+B=https://aweksha.github.io/aspen-ridge-living
+python3 scripts/test-unit-pages.py $B $B/api/units.json
+BASE_URL=$B API_URL=$B/api/units.json npm run test:browser
+```
+
+With `API_URL` set, the browser tests read the snapshot and apply the API's
+documented filter rules themselves to get the expected results. The API
+suite does not apply: there is no server to validate parameters.
+
 ## What each suite covers
 
 **API** (`scripts/test-api.sh`): every list filter with its expected count,
@@ -88,6 +103,20 @@ instructions are complete:
 | Browser | 18 passed, 0 failed |
 
 The temporary site and database were then deleted.
+
+## Production verification
+
+On 17 December 2026, after the first deploy to GitHub Pages:
+
+| Check | Result |
+| --- | --- |
+| Home, two unit pages, `api/units.json` | HTTP 200 over HTTPS |
+| Unknown path | HTTP 404 with the site's 404 page |
+| `http://` request | 301 redirect to `https://` |
+| Robots tag | `noindex, nofollow` on every page |
+| Leftover local URLs | none |
+| Unit pages (`test-unit-pages.py`) | 12 passed, 0 failed |
+| Browser suite | 18 passed, 0 failed |
 
 ## Not covered
 

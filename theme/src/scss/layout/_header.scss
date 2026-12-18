@@ -115,7 +115,9 @@
         }
     }
 
-    .site-header.has-nav-toggle {
+    // .js is set in <head> before first paint, so the menu collapses
+    // without shifting the layout once navigation.js loads.
+    .js .site-header {
         flex-wrap: wrap;
 
         .nav-toggle {

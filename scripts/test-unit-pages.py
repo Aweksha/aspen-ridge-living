@@ -8,7 +8,9 @@ back to the floor map, has correct previous/next links, and shows either
 the expected floor plan (with alt text, srcset and caption) or the
 "coming soon" placeholder when no plan is assigned.
 
-Usage: python3 scripts/test-unit-pages.py [base-url]
+Usage: python3 scripts/test-unit-pages.py [base-url] [units-json-url]
+
+Pass units-json-url to test a static export, whose API is a JSON snapshot.
 """
 
 import html
@@ -18,6 +20,7 @@ import sys
 import urllib.request
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://aspen-ridge-living.local').rstrip('/')
+UNITS_URL = sys.argv[2] if len(sys.argv) > 2 else f'{BASE}/wp-json/aspen/v1/units'
 LAYOUTS = {0: 'studio', 1: 'one-bedroom', 2: 'two-bedroom', 3: 'three-bedroom'}
 
 
@@ -95,7 +98,7 @@ def check(unit, previous, following):
 
 
 def main():
-    _, body = fetch(f'{BASE}/wp-json/aspen/v1/units')
+    _, body = fetch(UNITS_URL)
     units = json.loads(body)['units']
     failures = 0
 

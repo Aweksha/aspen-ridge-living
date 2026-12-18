@@ -7,6 +7,7 @@ require_once __DIR__ . '/inc/unit-view.php';
 require_once __DIR__ . '/inc/home-view.php';
 require_once __DIR__ . '/inc/seo.php';
 require_once __DIR__ . '/inc/media.php';
+require_once __DIR__ . '/inc/cleanup.php';
 
 \Timber\Timber::init();
 \Timber\Timber::$dirname = ['views'];
@@ -105,6 +106,17 @@ function aspen_favicon(): void
 }
 
 add_action('wp_head', 'aspen_favicon');
+
+/**
+ * Mark the page as scripted before first paint, so styles that depend on
+ * JavaScript (the collapsed mobile menu) apply without a layout shift.
+ */
+function aspen_js_class(): void
+{
+    echo "<script>document.documentElement.classList.add('js');</script>\n";
+}
+
+add_action('wp_head', 'aspen_js_class', 0);
 
 /**
  * Values shared by every template.

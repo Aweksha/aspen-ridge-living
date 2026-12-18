@@ -27,6 +27,7 @@ process, not only the result.
 | 11 | Cards and screen reader labels said "1 bedrooms". | Mobile screenshot review. | Shared label helpers with correct plurals. | `7658e46` |
 | 12 | Door swings in the generated floor plans crossed toilets, sinks and room labels. | Looking at every rendered plan. | Moved doors, fixtures and labels; re-rendered and re-checked all six. | `530a67d` |
 | 13 | Only one of six floor plans was regenerated as WebP. An unquoted variable holding six IDs reached WP-CLI as one argument in zsh. | The script reported "1 of 1" and the files were still PNG. | Passed the IDs explicitly; all six confirmed as WebP. Process error, no code change. | none |
+| 14 | On the live site, phones showed a layout shift (CLS 0.044): the menu rendered open, then collapsed when its script loaded. | Lighthouse against the deployed GitHub Pages site; it did not occur locally, where the script loaded before first paint. | A one-line script in `<head>` adds a `js` class before first paint; the collapsed-menu CSS keys off it. CLS 0 in six live runs. | Phase 14 |
 
 ## Checks that changed conclusions
 

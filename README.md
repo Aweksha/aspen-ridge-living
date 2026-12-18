@@ -7,6 +7,12 @@ Visitors filter twelve apartments by size, availability and rent, explore
 them on an SVG floor map of the building, and open a page for each home with
 its floor plan.
 
+**Live demo: https://aweksha.github.io/aspen-ridge-living/**
+
+The demo is a static export of the WordPress site, hosted on GitHub Pages
+(see [docs/deployment.md](docs/deployment.md)). WordPress, its REST API and
+the editing workflow run in a local install set up with `scripts/setup.sh`.
+
 > Aspen Ridge Living does not exist. Prices and availability are sample data,
 > and the site does not accept applications, tours or enquiries.
 
@@ -65,7 +71,7 @@ theme/                      Aspen Ridge Living theme
   inc/                      view models, SEO metadata, image settings
   views/                    Twig templates and partials
   src/scss, src/js          sources; compiled to assets/
-scripts/                    setup, seeding, floor plans and test scripts
+scripts/                    setup, seeding, floor plans, export and test scripts
 tests/browser/              browser, keyboard and accessibility tests
 docs/                       architecture, API, testing, audit results
 screenshots/                images used in this README
@@ -147,13 +153,18 @@ site. What each suite covers, and how a fresh install was verified, is in
 - [Testing](docs/testing.md): test suites and verification results
 - [Accessibility, SEO and performance](docs/accessibility-performance.md):
   audit method and measured results
+- [Deployment](docs/deployment.md): static export to GitHub Pages and how
+  to update it
 - [AI-assisted review](docs/ai-assisted-review.md): defects found during
   AI-assisted development and how each was fixed
+- [Case study](docs/case-study.md): a short write-up for the portfolio
 
 ## Known limitations
 
-- Not yet deployed. The local site runs over HTTP, so HTTPS and caching
-  findings in the audit are open until hosting is set up.
+- The live demo is a static snapshot: its data changes only when it is
+  redeployed, and it has no server-side API filtering, admin or search.
+  The full WordPress site runs locally.
+- The demo is deliberately excluded from search engines (`noindex`).
 - No testing yet with real screen readers or speech recognition software.
 - Fonts named in the design (Playfair Display, Inter) are not loaded; the
   site uses Georgia and Arial.

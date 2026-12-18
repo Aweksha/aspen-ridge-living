@@ -215,7 +215,8 @@ describe('keyboard', () => {
 
 describe('loading and errors', () => {
     it('shows an error with a working retry when the API fails', async () => {
-        const page = await browser.newPage({ blockedUrls: ['*wp-json/aspen*'] });
+        // Block both the live REST API and a static export's JSON snapshot.
+        const page = await browser.newPage({ blockedUrls: ['*wp-json/aspen*', '*api/units.json*'] });
         await page.goto('/', 1500);
 
         const details = await page.eval(() => document.querySelector('#unit-details').innerText);

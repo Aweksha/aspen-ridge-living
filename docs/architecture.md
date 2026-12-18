@@ -76,6 +76,7 @@ and no WordPress internals in the response.
 | `inc/home-view.php` | Amenity list with how many homes have each feature |
 | `inc/seo.php` | Titles, meta descriptions, Open Graph, canonical and robots rules |
 | `inc/media.php` | WebP sub-sizes for uploaded images |
+| `inc/cleanup.php` | Removes unused WordPress output: emoji scripts, block editor styles, feed and API discovery links |
 
 Controllers stay thin: they assemble a context array and hand it to Twig.
 Templates contain no queries.
@@ -118,6 +119,13 @@ Chrome, because the ACF field accepts raster images only.
 the alt text from each SVG's `<desc>`, and assigns them by bedroom count and
 map position. It records a hash of each image, so a rerun skips unchanged
 plans and replaces regenerated ones.
+
+## Static demo
+
+The public demo on GitHub Pages is produced by
+`scripts/export-static.mjs`, which renders the WordPress pages, saves the
+API list response as `api/units.json` and points the explorer at it. See
+[deployment.md](deployment.md).
 
 ## Design decisions
 

@@ -10,3 +10,5 @@ wp-config.php
 *.log
 .idea/
 .vscode/
+dist/
+__pycache__/

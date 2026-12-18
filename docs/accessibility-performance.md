@@ -45,6 +45,32 @@ Audits still below 0.9 and why:
   page, then the stylesheet and the 0.6 KB navigation script, one level
   deep. Informational.
 
+### Live demo (GitHub Pages)
+
+Measured on 17 December 2026 against
+`https://aweksha.github.io/aspen-ridge-living/`, the static export served
+over HTTPS. Median of three runs.
+
+| Page | Mode | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Home | Mobile | 100 | 100 | 100 | 66 | 0.93 s | 0 ms | 0 |
+| Home | Desktop | 100 | 100 | 100 | 66 | 0.25 s | 0 ms | 0 |
+| Unit 205 | Mobile | 100 | 100 | 100 | 66 | 0.91 s | 0 ms | 0 |
+| Unit 205 | Desktop | 100 | 100 | 100 | 66 | 0.31 s | 0 ms | 0 |
+
+- **Best practices 100**: HTTPS and the HTTP redirect are provided by GitHub
+  Pages, which resolved the local `is-on-https` findings.
+- **SEO 66 is intentional.** The demo is `noindex`, and Lighthouse's
+  `is-crawlable` audit fails any page that asks not to be indexed. Every
+  other SEO audit passes.
+- The first deploy measured a layout shift of 0.044 on mobile: the menu
+  rendered open, then collapsed when `navigation.js` loaded over the real
+  network (locally the script arrived before first paint). A class set by
+  a one-line script in `<head>` now applies the collapsed menu before
+  first paint, and mobile CLS is 0 in all six runs after the fix.
+- `cache-insight` remains: GitHub Pages sets a 10-minute cache lifetime,
+  which cannot be configured.
+
 ## Automated accessibility checks (axe-core)
 
 axe-core 4.14.1 with the `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`,
