@@ -19,7 +19,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
 </style>
 
-<link rel='stylesheet' id='aspen-theme-css' href='https://aweksha.github.io/aspen-ridge-living/wp-content/themes/aspen-ridge-living/assets/css/main.css?ver=1797557961' media='all' />
+<link rel='stylesheet' id='aspen-theme-css' href='https://aweksha.github.io/aspen-ridge-living/wp-content/themes/aspen-ridge-living/assets/css/main.css?ver=1797614663' media='all' />
 <link rel="icon" href="https://aweksha.github.io/aspen-ridge-living/wp-content/themes/aspen-ridge-living/assets/images/favicon.svg" type="image/svg+xml">
 
 </head>
@@ -32,8 +32,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </a>
 
     <header class="site-header">
-    <a href="https://aweksha.github.io/aspen-ridge-living/" class="site-logo">
-        <svg class="logo-mark" viewBox="0 0 40 40" width="40" height="40"
+    <div class="site-header-bar">
+        <a href="https://aweksha.github.io/aspen-ridge-living/" class="site-logo">
+            <svg class="logo-mark" viewBox="0 0 40 40" width="40" height="40"
      aria-hidden="true" focusable="false">
     <circle cx="20" cy="20" r="18.5" fill="none"
             stroke="currentColor" stroke-width="1.5"/>
@@ -42,53 +43,75 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     <path d="M24.5 12.5 L27.4 17.4 L25.6 16.6 L24.5 18.4 L23.4 16.6 L21.6 17.4 Z"
           class="logo-snow"/>
 </svg>
-        <span>Aspen Ridge Living</span>
-    </a>
+            <span class="site-logo-text">Aspen Ridge Living</span>
+        </a>
 
-    <button type="button"
-            class="nav-toggle"
-            aria-expanded="false"
-            aria-controls="primary-nav">
-        <span class="nav-toggle-icon" aria-hidden="true"></span>
-        Menu
-    </button>
+        <button type="button"
+                class="nav-toggle"
+                aria-expanded="false"
+                aria-controls="primary-nav">
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
+            Menu
+        </button>
 
-    <nav id="primary-nav" aria-label="Primary navigation">
-        <a href="https://aweksha.github.io/aspen-ridge-living/">Home</a>
-        <a href="https://aweksha.github.io/aspen-ridge-living/#apartments">Apartments</a>
-        <a href="https://aweksha.github.io/aspen-ridge-living/#amenities">Amenities</a>
-        <a href="https://aweksha.github.io/aspen-ridge-living/#contact">Contact</a>
-    </nav>
+        <nav id="primary-nav" aria-label="Primary navigation">
+            <a href="https://aweksha.github.io/aspen-ridge-living/" data-section="top">Home</a>
+            <a href="https://aweksha.github.io/aspen-ridge-living/#apartments" data-section="apartments">Apartments</a>
+            <a href="https://aweksha.github.io/aspen-ridge-living/#amenities" data-section="amenities">Amenities</a>
+            <a href="https://aweksha.github.io/aspen-ridge-living/#contact" data-section="contact">About</a>
+            <span class="nav-indicator" aria-hidden="true"></span>
+        </nav>
+
+        <a href="https://aweksha.github.io/aspen-ridge-living/#apartments" class="button header-cta">
+            Explore apartments
+        </a>
+    </div>
 </header>
 
     <main id="main-content">
         
-<section class="hero" aria-labelledby="hero-heading">
+<section class="hero" id="top" aria-labelledby="hero-heading">
     <div class="hero-copy">
-        <p class="eyebrow">Denver, Colorado</p>
-        <h1 id="hero-heading">Elevated living. Naturally connected.</h1>
-        <p>Discover thoughtfully designed apartment homes inspired by the beauty of Colorado.</p>
+        <p class="hero-pill">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            Portfolio concept — a fictional Denver property
+        </p>
+        <h1 id="hero-heading"><span class="hero-line">Pick a floor.</span> <span class="hero-line">Pick a home.</span> <span class="hero-line">See the price.</span></h1>
+        <p class="hero-lede">A fictional 12-home Denver property, built to show an interactive floor-map explorer in WordPress.</p>
 
+                    <ul class="hero-facts" aria-label="Sample inventory">
+                <li><strong>12</strong> homes</li>
+                <li><strong>2</strong> floors</li>
+                <li><strong>7</strong> available</li>
+                                    <li>
+                        <strong>$1,350–$3,100</strong>
+                        sample rent
+                    </li>
+                            </ul>
+        
         <div class="hero-actions">
             <a href="#apartments" class="button">
                 Explore apartments
             </a>
-            <a href="#amenities" class="hero-link">
-                See amenities
-            </a>
-        </div>
+                            <a href="https://github.com/Aweksha/aspen-ridge-living" class="hero-link" rel="noopener">
+                    Read the source on GitHub
+                </a>
+                    </div>
     </div>
 
-    <svg class="hero-art" viewBox="0 0 640 480"
+    <div class="hero-visual">
+        <svg class="hero-art" viewBox="0 0 640 480"
      aria-hidden="true" focusable="false">
     <rect width="640" height="480" fill="#F7F5EF" opacity=".06"/>
-    <circle cx="468" cy="118" r="54" fill="#B89565" opacity=".9"/>
+    <circle class="hero-art-sun" cx="468" cy="118" r="54" fill="#B89565" opacity=".9"/>
 
+    <g class="hero-art-ridge">
     <path d="M0 330 L92 222 L150 268 L240 148 L318 236 L392 182 L468 258 L560 168 L640 246 V480 H0 Z"
           fill="#596B55"/>
     <path d="M240 148 L263 178 L251 172 L240 186 L229 171 L216 179 Z" fill="#F7F5EF"/>
     <path d="M560 168 L582 196 L571 191 L560 204 L549 190 L538 196 Z" fill="#F7F5EF"/>
     <path d="M92 222 L110 244 L100 240 L92 250 L84 240 L74 244 Z" fill="#F7F5EF"/>
+    </g>
 
     <path d="M0 362 L118 292 L200 332 L300 272 L404 330 L500 292 L640 352 V480 H0 Z"
           fill="#78866B"/>
@@ -96,51 +119,90 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     <rect y="418" width="640" height="62" fill="#3B5144"/>
 
     <g class="hero-art-building">
+                <g class="hero-art-terrace">
+            <rect x="214" y="298" width="150" height="2" fill="#F7F5EF"/>
+                            <rect x="214" y="298" width="2" height="16" fill="#F7F5EF"/>
+                            <rect x="238.5" y="298" width="2" height="16" fill="#F7F5EF"/>
+                            <rect x="263" y="298" width="2" height="16" fill="#F7F5EF"/>
+                            <rect x="287.5" y="298" width="2" height="16" fill="#F7F5EF"/>
+                            <rect x="312" y="298" width="2" height="16" fill="#F7F5EF"/>
+                            <rect x="336.5" y="298" width="2" height="16" fill="#F7F5EF"/>
+                            <rect x="361" y="298" width="2" height="16" fill="#F7F5EF"/>
+                        <path d="M262 276 L300 288 L224 288 Z" fill="#B89565"/>
+            <rect x="261" y="276" width="2" height="38" fill="#F7F5EF"/>
+            <rect x="388" y="302" width="30" height="12" rx="2" fill="#A9B79A"/>
+            <ellipse cx="403" cy="300" rx="16" ry="7" fill="#78866B"/>
+        </g>
+
         <rect x="188" y="314" width="284" height="10" fill="#E8EBE2"/>
         <rect x="196" y="324" width="268" height="96" fill="#F7F5EF"/>
                                                         <rect x="210" y="336"
                           width="22" height="24"
                           fill="#B89565"/>
-                                                                <rect x="246" y="336"
+                                                                    <rect x="206" y="360" width="30" height="3" fill="#3B5144"/>
+                        <rect x="206" y="352" width="30" height="1.5" fill="#3B5144"/>
+                        <rect x="206" y="352" width="1.5" height="8" fill="#3B5144"/>
+                        <rect x="234.5" y="352" width="1.5" height="8" fill="#3B5144"/>
+                                                                                    <rect x="246" y="336"
                           width="22" height="24"
                           fill="#243D32"/>
-                                                                <rect x="282" y="336"
+                                                                    <rect x="242" y="360" width="30" height="3" fill="#3B5144"/>
+                        <rect x="242" y="352" width="30" height="1.5" fill="#3B5144"/>
+                        <rect x="242" y="352" width="1.5" height="8" fill="#3B5144"/>
+                        <rect x="270.5" y="352" width="1.5" height="8" fill="#3B5144"/>
+                                                                                    <rect x="282" y="336"
                           width="22" height="24"
                           fill="#243D32"/>
-                                                                <rect x="318" y="336"
+                                                                    <rect x="278" y="360" width="30" height="3" fill="#3B5144"/>
+                        <rect x="278" y="352" width="30" height="1.5" fill="#3B5144"/>
+                        <rect x="278" y="352" width="1.5" height="8" fill="#3B5144"/>
+                        <rect x="306.5" y="352" width="1.5" height="8" fill="#3B5144"/>
+                                                                                    <rect x="318" y="336"
                           width="22" height="24"
                           fill="#B89565"/>
-                                                                <rect x="354" y="336"
+                                                                                    <rect x="354" y="336"
                           width="22" height="24"
                           fill="#243D32"/>
-                                                                <rect x="390" y="336"
+                                                                    <rect x="350" y="360" width="30" height="3" fill="#3B5144"/>
+                        <rect x="350" y="352" width="30" height="1.5" fill="#3B5144"/>
+                        <rect x="350" y="352" width="1.5" height="8" fill="#3B5144"/>
+                        <rect x="378.5" y="352" width="1.5" height="8" fill="#3B5144"/>
+                                                                                    <rect x="390" y="336"
                           width="22" height="24"
                           fill="#243D32"/>
-                                                                <rect x="426" y="336"
+                                                                    <rect x="386" y="360" width="30" height="3" fill="#3B5144"/>
+                        <rect x="386" y="352" width="30" height="1.5" fill="#3B5144"/>
+                        <rect x="386" y="352" width="1.5" height="8" fill="#3B5144"/>
+                        <rect x="414.5" y="352" width="1.5" height="8" fill="#3B5144"/>
+                                                                                    <rect x="426" y="336"
                           width="22" height="24"
                           fill="#B89565"/>
-                                                                                    <rect x="210" y="376"
+                                                                    <rect x="422" y="360" width="30" height="3" fill="#3B5144"/>
+                        <rect x="422" y="352" width="30" height="1.5" fill="#3B5144"/>
+                        <rect x="422" y="352" width="1.5" height="8" fill="#3B5144"/>
+                        <rect x="450.5" y="352" width="1.5" height="8" fill="#3B5144"/>
+                                                                                                        <rect x="210" y="376"
                           width="22" height="24"
                           fill="#243D32"/>
-                                                                <rect x="246" y="376"
+                                                                                    <rect x="246" y="376"
                           width="22" height="24"
                           fill="#243D32"/>
-                                                                <rect x="282" y="376"
+                                                                                    <rect x="282" y="376"
                           width="22" height="24"
                           fill="#B89565"/>
-                                                                <rect x="318" y="372" width="22" height="46" fill="#243D32"/>
+                                                                                    <rect x="318" y="372" width="22" height="46" fill="#243D32"/>
                                                                 <rect x="354" y="376"
                           width="22" height="24"
                           fill="#243D32"/>
-                                                                <rect x="390" y="376"
+                                                                                    <rect x="390" y="376"
                           width="22" height="24"
                           fill="#B89565"/>
-                                                                <rect x="426" y="376"
+                                                                                    <rect x="426" y="376"
                           width="22" height="24"
                           fill="#243D32"/>
-                                        </g>
+                                                            </g>
 
-                <g>
+                <g class="hero-art-tree">
             <rect x="61" y="337.5"
                   width="6" height="82.5" fill="#F7F5EF"/>
             <rect x="61" y="367.5"
@@ -151,7 +213,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                      rx="25.5" ry="45"
                      fill="#C9A86A"/>
         </g>
-            <g>
+            <g class="hero-art-tree">
             <rect x="101" y="354"
                   width="6" height="66" fill="#F7F5EF"/>
             <rect x="101" y="378"
@@ -162,7 +224,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                      rx="20.4" ry="36"
                      fill="#A9B79A"/>
         </g>
-            <g>
+            <g class="hero-art-tree">
             <rect x="137" y="344.1"
                   width="6" height="75.9" fill="#F7F5EF"/>
             <rect x="137" y="371.7"
@@ -173,7 +235,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                      rx="23.46" ry="41.4"
                      fill="#C9A86A"/>
         </g>
-            <g>
+            <g class="hero-art-tree">
             <rect x="509" y="349.6"
                   width="6" height="70.4" fill="#F7F5EF"/>
             <rect x="509" y="375.2"
@@ -184,7 +246,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                      rx="21.76" ry="38.4"
                      fill="#A9B79A"/>
         </g>
-            <g>
+            <g class="hero-art-tree">
             <rect x="549" y="333.1"
                   width="6" height="86.9" fill="#F7F5EF"/>
             <rect x="549" y="364.7"
@@ -195,7 +257,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                      rx="26.86" ry="47.4"
                      fill="#C9A86A"/>
         </g>
-            <g>
+            <g class="hero-art-tree">
             <rect x="589" y="355.1"
                   width="6" height="64.9" fill="#F7F5EF"/>
             <rect x="589" y="378.7"
@@ -207,16 +269,83 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                      fill="#A9B79A"/>
         </g>
     </svg>
+
+                    <figure class="hero-card hero-card-map">
+                <svg viewBox="0 0 800 480" role="img"
+                     aria-label="Floor 1 preview: 3 available, 1 reserved, 2 occupied.">
+                    <rect x="20" y="20" width="760" height="440" rx="10" class="mini-outline"/>
+                    <rect x="30" y="200" width="740" height="80" class="mini-corridor"/>
+                                            <rect x="30" y="30"
+                              width="230" height="160" rx="6"
+                              class="mini-unit status-available is-featured"/>
+                        <text x="145" y="124"
+                              class="mini-label">101</text>
+                                            <rect x="270" y="30"
+                              width="260" height="160" rx="6"
+                              class="mini-unit status-available"/>
+                        <text x="400" y="124"
+                              class="mini-label">102</text>
+                                            <rect x="540" y="30"
+                              width="230" height="160" rx="6"
+                              class="mini-unit status-occupied"/>
+                        <text x="655" y="124"
+                              class="mini-label">103</text>
+                                            <rect x="30" y="290"
+                              width="230" height="160" rx="6"
+                              class="mini-unit status-reserved"/>
+                        <text x="145" y="384"
+                              class="mini-label">104</text>
+                                            <rect x="270" y="290"
+                              width="240" height="160" rx="6"
+                              class="mini-unit status-available"/>
+                        <text x="390" y="384"
+                              class="mini-label">105</text>
+                                            <rect x="520" y="290"
+                              width="250" height="160" rx="6"
+                              class="mini-unit status-occupied"/>
+                        <text x="645" y="384"
+                              class="mini-label">106</text>
+                                    </svg>
+                <figcaption>Floor 1 · live from the unit data</figcaption>
+            </figure>
+        
+                                <div class="hero-card hero-card-unit">
+                <span class="unit-badge status-available">Available</span>
+                <p class="hero-card-title">Unit 101</p>
+                <p class="hero-card-specs">
+                    1 bed · 1 bath · 720 sq ft
+                </p>
+                <p class="hero-card-price">
+                    $1,650<span> / month, sample rent</span>
+                </p>
+                <a href="https://aweksha.github.io/aspen-ridge-living/?apartment=101#apartments" class="hero-card-link">
+                    Open on the map
+                    <span class="visually-hidden">: Unit 101</span>
+                </a>
+            </div>
+        
+        <p class="hero-chip">
+            <svg class="icon" viewBox="0 0 24 24" width="28" height="28"
+     aria-hidden="true" focusable="false"
+     fill="none" stroke="currentColor" stroke-width="1.6"
+     stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="10" r="3.5"/>
+        <path d="M12 3v1.5M5.5 10H4M20 10h-1.5M7.4 5.4l1 1M16.6 5.4l-1 1M3 18h18M6 21h12"/>
+    </svg>
+            Rooftop terrace facing the Front Range
+        </p>
+    </div>
 </section>
 
 <section id="apartments" aria-labelledby="apartments-heading">
     <div class="section-intro">
         <p class="eyebrow">Apartments</p>
-        <h2 id="apartments-heading">Find your next home</h2>
+        <h2 id="apartments-heading">
+            12 homes on 2 floors
+        </h2>
         <p>
-            Explore 12 apartment homes
-            across 2 floors. Filter by size,
-            availability and budget, then select a home on the map.
+            Filter by bedrooms, availability and budget, then pick a home on
+            the map. The map, the selected home and the list stay in sync.
         </p>
     </div>
     <div class="apartment-explorer"
@@ -263,6 +392,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
     <div class="explorer-toolbar">
         <div class="floor-selector"
+             data-active="1"
              role="group"
              aria-label="Select building floor">
             <button type="button" data-floor="1"
@@ -294,7 +424,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
             <div class="map-scroll"
                  role="region"
-                 aria-label="Floor map (scrolls sideways on small screens)">
+                 aria-label="Floor map">
             <svg id="building-map"
                  viewBox="0 0 800 480"
                  role="group"
@@ -329,8 +459,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             </p>
 
             <p class="map-note">
-                Conceptual building layout. Not drawn to scale.
-                <span class="map-scroll-hint">Swipe sideways to see the whole floor.</span>
+                Conceptual building layout. Not drawn to scale. Dashed homes
+                are outside your filters.
             </p>
         </div>
 
@@ -362,10 +492,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <section id="amenities" class="amenities" aria-labelledby="amenities-heading">
     <div class="section-intro">
         <p class="eyebrow">Amenities</p>
-        <h2 id="amenities-heading">Designed around your lifestyle</h2>
+        <h2 id="amenities-heading">Four shared spaces, and what's in each home</h2>
         <p>
-            Practical comforts in every home, and shared spaces that make
-            the most of Colorado's mountain light.
+            Every home is pet friendly. The counts beside each feature come
+            from the same unit data the map uses.
         </p>
     </div>
 
@@ -448,7 +578,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                     </div>
 
         <ul class="community-grid" aria-label="Community amenities">
-                            <li class="community-card">
+                            <li class="community-card is-featured">
                     <svg class="icon" viewBox="0 0 24 24" width="28" height="28"
      aria-hidden="true" focusable="false"
      fill="none" stroke="currentColor" stroke-width="1.6"
@@ -502,7 +632,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <section id="contact" class="contact" aria-labelledby="contact-heading">
     <div class="contact-layout">
         <div class="section-intro">
-            <p class="eyebrow">Contact</p>
+            <p class="eyebrow">About this project</p>
             <h2 id="contact-heading">A fictional community, built as a portfolio project</h2>
             <p>
                 Aspen Ridge Living does not exist. There is no leasing
@@ -558,7 +688,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
         <nav class="footer-nav" aria-label="Footer navigation">
             <a href="https://aweksha.github.io/aspen-ridge-living/#apartments">Apartments</a>
             <a href="https://aweksha.github.io/aspen-ridge-living/#amenities">Amenities</a>
-            <a href="https://aweksha.github.io/aspen-ridge-living/#contact">Contact</a>
+            <a href="https://aweksha.github.io/aspen-ridge-living/#contact">About</a>
                             <a href="https://github.com/Aweksha/aspen-ridge-living" rel="noopener">Source code</a>
                     </nav>
     </div>
@@ -572,8 +702,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/aspen-ridge-living/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script id="aspen-explorer-js-module" src="https://aweksha.github.io/aspen-ridge-living/wp-content/themes/aspen-ridge-living/assets/js/main.js?ver=1797557961" type="module"></script>
-<script id="aspen-navigation-js-module" src="https://aweksha.github.io/aspen-ridge-living/wp-content/themes/aspen-ridge-living/assets/js/navigation.js?ver=1797557961" type="module"></script>
+<script id="aspen-explorer-js-module" src="https://aweksha.github.io/aspen-ridge-living/wp-content/themes/aspen-ridge-living/assets/js/main.js?ver=1797614663" type="module"></script>
+<script id="aspen-navigation-js-module" src="https://aweksha.github.io/aspen-ridge-living/wp-content/themes/aspen-ridge-living/assets/js/navigation.js?ver=1797614663" type="module"></script>
 
 </body>
 </html>
