@@ -1,21 +1,28 @@
 <header class="site-header">
-    <a href="{{ site.url }}/" class="site-logo">
-        {% include 'partials/logo-mark.twig' %}
-        <span>Aspen Ridge Living</span>
-    </a>
+    <div class="site-header-bar">
+        <a href="{{ site.url }}/" class="site-logo">
+            {% include 'partials/logo-mark.twig' %}
+            <span class="site-logo-text">Aspen Ridge Living</span>
+        </a>
 
-    <button type="button"
-            class="nav-toggle"
-            aria-expanded="false"
-            aria-controls="primary-nav">
-        <span class="nav-toggle-icon" aria-hidden="true"></span>
-        Menu
-    </button>
+        <button type="button"
+                class="nav-toggle"
+                aria-expanded="false"
+                aria-controls="primary-nav">
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
+            Menu
+        </button>
 
-    <nav id="primary-nav" aria-label="Primary navigation">
-        <a href="{{ site.url }}/">Home</a>
-        <a href="{{ site.url }}/#apartments">Apartments</a>
-        <a href="{{ site.url }}/#amenities">Amenities</a>
-        <a href="{{ site.url }}/#contact">Contact</a>
-    </nav>
+        <nav id="primary-nav" aria-label="Primary navigation">
+            <a href="{{ site.url }}/" data-section="top">Home</a>
+            <a href="{{ site.url }}/#apartments" data-section="apartments">Apartments</a>
+            <a href="{{ site.url }}/#amenities" data-section="amenities">Amenities</a>
+            <a href="{{ site.url }}/#contact" data-section="contact">About</a>
+            <span class="nav-indicator" aria-hidden="true"></span>
+        </nav>
+
+        <a href="{{ site.url }}/#apartments" class="button header-cta">
+            Explore apartments
+        </a>
+    </div>
 </header>

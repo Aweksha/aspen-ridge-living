@@ -1,10 +1,10 @@
 <section id="amenities" class="amenities" aria-labelledby="amenities-heading">
     <div class="section-intro">
         <p class="eyebrow">Amenities</p>
-        <h2 id="amenities-heading">Designed around your lifestyle</h2>
+        <h2 id="amenities-heading">Four shared spaces, and what's in each home</h2>
         <p>
-            Practical comforts in every home, and shared spaces that make
-            the most of Colorado's mountain light.
+            Every home is pet friendly. The counts beside each feature come
+            from the same unit data the map uses.
         </p>
     </div>
 
@@ -29,7 +29,7 @@
 
         <ul class="community-grid" aria-label="Community amenities">
             {% for item in community %}
-                <li class="community-card">
+                <li class="community-card{{ item.featured ? ' is-featured' : '' }}">
                     {% include 'partials/icon.twig' with { name: item.icon } %}
                     <h3>{{ item.title }}</h3>
                     <p>{{ item.text }}</p>

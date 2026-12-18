@@ -6,6 +6,7 @@
 
     <div class="explorer-toolbar">
         <div class="floor-selector"
+             data-active="1"
              role="group"
              aria-label="Select building floor">
             <button type="button" data-floor="1"
@@ -37,7 +38,7 @@
 
             <div class="map-scroll"
                  role="region"
-                 aria-label="Floor map (scrolls sideways on small screens)">
+                 aria-label="Floor map">
             <svg id="building-map"
                  viewBox="0 0 800 480"
                  role="group"
@@ -72,8 +73,8 @@
             </p>
 
             <p class="map-note">
-                Conceptual building layout. Not drawn to scale.
-                <span class="map-scroll-hint">Swipe sideways to see the whole floor.</span>
+                Conceptual building layout. Not drawn to scale. Dashed homes
+                are outside your filters.
             </p>
         </div>
 

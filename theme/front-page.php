@@ -8,14 +8,21 @@ $unit_count = post_type_exists('unit')
     ? (int) wp_count_posts('unit')->publish
     : 0;
 
+$inventory = aspen_home_inventory();
+
 $context['property'] = [
     'name' => 'Aspen Ridge Living',
     'location' => 'Denver, Colorado',
-    'tagline' => 'Elevated living. Naturally connected.',
-    'description' => 'Discover thoughtfully designed apartment homes inspired by the beauty of Colorado.',
-    'total_units' => $unit_count,
-    'total_floors' => 2,
+    'tagline' => 'Pick a floor. Pick a home. See the price.',
+    'description' => sprintf(
+        'A fictional %d-home Denver property, built to show an interactive floor-map explorer in WordPress.',
+        $inventory['total'] ?: $unit_count
+    ),
+    'total_units' => $inventory['total'] ?: $unit_count,
+    'total_floors' => $inventory['floors'] ?: 2,
 ];
+
+$context['inventory'] = $inventory;
 
 $context['features'] = aspen_home_features($unit_count);
 
@@ -24,6 +31,7 @@ $context['community'] = [
         'icon' => 'terrace',
         'title' => 'Rooftop terrace',
         'text' => 'Shared seating and grills facing the Front Range.',
+        'featured' => true,
     ],
     [
         'icon' => 'fitness',

@@ -50,6 +50,12 @@
     }
 }
 
+.unit-price-note {
+    margin: .35rem 0 0;
+    font-size: .8rem;
+    color: v.$muted;
+}
+
 .unit-page-location {
     margin: 0;
     color: v.$muted;
@@ -118,7 +124,7 @@
 
 .unit-page-summary {
     position: sticky;
-    top: 1.5rem;
+    top: calc(#{v.$header-height} + 8px);
 
     .unit-amenities {
         margin-bottom: 1.5rem;

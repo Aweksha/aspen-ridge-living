@@ -61,12 +61,14 @@ protocol:
 - With the API blocked: an error with "Try again", no focus change on first
   load, and recovery by keyboard after the API returns.
 - At 390 px: no horizontal overflow, the menu opens and closes with Escape,
-  and the floor map scrolls inside a focusable region.
+  and the floor map fits the screen without scrolling sideways.
 - All 12 unit pages load their floor plan without console errors, and link
   back to the map with the unit selected.
 - The 404 page and its `noindex`.
 - axe-core (WCAG 2.0-2.2 A/AA and best practices) reports no violations on
-  the home page in four states, a unit page and the 404 page.
+  the home page in four states, a unit page and the 404 page. One-off
+  entrance animations finish before axe runs; otherwise it measures the
+  contrast of text that is still fading in.
 
 **Idempotency** (`scripts/test-idempotency.sh`): reruns the seed and floor
 plan import, then checks nothing was created, replaced or reassigned and the

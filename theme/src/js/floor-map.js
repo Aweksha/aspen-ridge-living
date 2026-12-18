@@ -21,6 +21,10 @@ const DIRECTIONS = {
     ArrowUp: [0, -1]
 };
 
+// Last render per map, so units whose filter state changed can animate
+// from their previous look instead of snapping.
+const previousRender = new WeakMap();
+
 function svgElement(tag, attributes = {}, text = '') {
     const element = document.createElementNS(SVG_NS, tag);
 
@@ -72,13 +76,21 @@ export function renderFloorMap(
     units,
     matchingUnits,
     selectedUnit,
-    onSelect
+    onSelect,
+    { pulseId = null } = {}
 ) {
     container.replaceChildren();
 
     const matchingIds = new Set(
         matchingUnits.map(unit => unit.id)
     );
+
+    const floor = units[0]?.floor;
+    const previous = previousRender.get(container);
+    const before = previous?.floor === floor ? previous.matching : null;
+    const changed = [];
+
+    previousRender.set(container, { floor, matching: matchingIds });
 
     // Roving tabindex: one tab stop for the map, on the selected unit
     // when it matches, otherwise the first matching unit.
@@ -103,21 +115,26 @@ export function renderFloorMap(
         const bedrooms = shortBedrooms(unit.bedrooms);
         const status = statusLabel(unit.availability);
 
+        // Start a unit whose filter state changed in its old state; it
+        // moves to the new one after insertion, so CSS can transition.
+        const wasMatching = before ? before.has(unit.id) : matches;
+
         const attributes = {
             class: [
                 'map-unit',
                 `status-${unit.availability}`,
                 selected ? 'is-selected' : '',
-                matches ? '' : 'is-filtered'
+                wasMatching ? '' : 'is-filtered'
             ].filter(Boolean).join(' '),
             role: 'button',
             'aria-pressed': String(selected),
-            // Contains the visible text ("101 1 bed Available") as one run,
+            // Contains the visible text ("101 Available 1 bed") as one run,
             // so speech input users can say what they see (WCAG 2.5.3).
+            // Small screens hide the later lines, leaving a prefix of it.
             'aria-label':
-                `Unit ${unit.unit_number} ${bedrooms} ${status}, ` +
-                `${currency.format(unit.monthly_rent)} per month` +
-                (matches ? '' : ', does not match filters')
+                `Unit ${unit.unit_number} ${status} ${bedrooms}` +
+                (matches ? '' : ' Outside filters') +
+                `, ${currency.format(unit.monthly_rent)} per month`
         };
 
         if (matches) {
@@ -129,7 +146,7 @@ export function renderFloorMap(
         const group = svgElement('g', attributes);
 
         // Each label ends in a space (collapsed when drawn) so the text
-        // reads "101 1 bed Available" rather than "1011 bedAvailable".
+        // reads "101 Available 1 bed" rather than "101Available1 bed".
         group.append(
             svgElement('rect', {
                 x: x - 6, y: y - 6, width: w + 12, height: h + 12,
@@ -150,22 +167,40 @@ export function renderFloorMap(
 
             svgElement('text', {
                 x: x + w / 2,
-                y: y + 72,
+                y: y + 66,
                 class: 'unit-number'
             }, `${unit.unit_number} `),
 
             svgElement('text', {
                 x: x + w / 2,
-                y: y + 98,
-                class: 'unit-label'
-            }, `${bedrooms} `),
+                y: y + 92,
+                class: 'unit-status'
+            }, `${status} `),
 
             svgElement('text', {
                 x: x + w / 2,
-                y: y + 122,
-                class: 'unit-status'
-            }, status)
+                y: y + 118,
+                class: 'unit-label'
+            }, `${bedrooms} `)
         );
+
+        // Says on the tile itself why it is dimmed.
+        if (!matches) {
+            group.append(svgElement('text', {
+                x: x + w / 2,
+                y: y + 142,
+                class: 'unit-filter-note'
+            }, 'Outside filters'));
+        }
+
+        // One soft ring confirms a new selection.
+        if (selected && unit.id === pulseId) {
+            group.append(svgElement('rect', {
+                x, y, width: w, height: h,
+                rx: 4,
+                class: 'unit-pulse'
+            }));
+        }
 
         if (matches) {
             groups.set(index, group);
@@ -204,5 +239,15 @@ export function renderFloorMap(
         }
 
         container.append(group);
+
+        if (wasMatching !== matches) changed.push([matches, group]);
     });
+
+    if (changed.length) {
+        // Commit the old state's styles, then switch to the new state.
+        container.getBoundingClientRect();
+        changed.forEach(([matches, group]) => {
+            group.classList.toggle('is-filtered', !matches);
+        });
+    }
 }

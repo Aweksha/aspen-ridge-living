@@ -5,7 +5,7 @@
     align-items: center;
     gap: 12px;
     font-family: $font-heading;
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     line-height: 1;
     color: $pine;
     text-decoration: none;
@@ -21,33 +21,116 @@
     }
 }
 
+// Collapses to the mark alone when the header condenses. It stays in the
+// accessibility tree (no display: none), so the link keeps its name.
+.site-header .site-logo-text {
+    display: inline-block;
+    max-width: 12em;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width $duration $ease-out, opacity $duration $ease-out;
+}
+
+// Floating pill header ----------------------------------------------------------
+// The outer element has a fixed height, so condensing the pill never changes
+// the page height. It ignores pointer events; only the pill takes clicks.
+
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    height: $header-height;
+    padding-inline: clamp(12px, 3vw, 40px);
+    pointer-events: none;
+}
+
+// On the front page the pill floats over the hero instead of taking space.
+.home .site-header {
+    margin-bottom: -$header-height;
+}
+
+.site-header-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px 24px;
+    width: 100%;
+    max-width: $container;
+    margin: 0 auto;
+    padding: 10px 10px 10px 22px;
+    background: $ivory;
+    border: 1px solid rgba(36, 61, 50, .14);
+    border-radius: $radius-pill;
+    pointer-events: auto;
+    transition:
+        max-width $duration $ease-out,
+        padding $duration $ease-out,
+        box-shadow $duration $ease-out;
+}
+
+.site-header.is-condensed .site-header-bar {
+    max-width: 1040px;
+    padding-block: 6px;
+    box-shadow: $shadow-pill;
+}
+
+.site-header.is-condensed .site-logo-text {
+    max-width: 0;
+    opacity: 0;
+}
+
+.site-header nav {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
-    padding: 20px clamp(20px, 5vw, 80px);
-    background: $ivory;
-    border-bottom: 1px solid $border;
+    gap: 4px;
+    margin-left: auto;
 
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 28px;
+    a {
+        padding: 8px 14px;
+        border-radius: $radius-pill;
+        font-size: .95rem;
+        font-weight: 500;
+        color: $pine;
+        text-decoration: none;
+        transition: background $transition;
 
-        a {
-            padding: 6px 0;
-            font-size: 0.95rem;
-            font-weight: 500;
-            text-decoration: none;
+        &:hover {
+            background: $sage-light;
+        }
 
-            &:hover {
-                text-decoration: underline;
-                text-underline-offset: 6px;
-            }
+        &[aria-current] {
+            font-weight: 600;
         }
     }
+}
+
+// Ochre dot that glides under the active section's link.
+.nav-indicator {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $bronze;
+    opacity: 0;
+    transform: translateX(var(--indicator-x, 0));
+    transition: transform $duration $ease-out, opacity $duration $ease-out;
+    pointer-events: none;
+
+    &.is-visible {
+        opacity: 1;
+    }
+}
+
+.header-cta.button {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: $radius-pill;
 }
 
 .nav-toggle {
@@ -59,7 +142,7 @@
     background: transparent;
     color: $pine;
     border: 1px solid $pine;
-    border-radius: 4px;
+    border-radius: $radius-pill;
     font-weight: 600;
     cursor: pointer;
 }
@@ -95,53 +178,120 @@
     &::after { transform: translateY(-6px) rotate(-45deg); }
 }
 
+@media (max-width: $breakpoint-tablet) {
+    .site-header nav a {
+        padding-inline: 10px;
+    }
+
+    .site-header-bar {
+        gap: 12px 16px;
+    }
+}
+
 @media (max-width: $breakpoint-mobile) {
     .site-header {
-        gap: 12px;
-        padding: 12px 16px;
+        height: $header-height-mobile;
+        padding-inline: 10px;
+    }
 
-        .site-logo {
-            gap: 10px;
-            font-size: 1.2rem;
+    .home .site-header {
+        margin-bottom: -$header-height-mobile;
+    }
 
-            .logo-mark {
-                width: 34px;
-                height: 34px;
-            }
+    .site-header-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 6px 6px 6px 14px;
+        border-radius: 22px;
+    }
+
+    .site-logo {
+        gap: 10px;
+        font-size: 1.15rem;
+
+        .logo-mark {
+            width: 34px;
+            height: 34px;
         }
+    }
 
-        nav {
-            gap: 4px 20px;
-        }
+    // The header CTA appears on phones once the wordmark has collapsed.
+    .header-cta.button {
+        display: none;
+        min-height: 40px;
+        padding: 8px 16px;
+        font-size: .9rem;
+    }
+
+    .site-header.is-condensed .header-cta.button {
+        display: inline-flex;
+        order: 1;
+        margin-left: auto;
+    }
+
+    .nav-indicator {
+        display: none;
     }
 
     // .js is set in <head> before first paint, so the menu collapses
     // without shifting the layout once navigation.js loads.
-    .js .site-header {
-        flex-wrap: wrap;
+    .js .site-header-bar {
+        flex-wrap: nowrap;
+        border-radius: $radius-pill;
+    }
 
+    .js .site-header {
         .nav-toggle {
             display: inline-flex;
+            order: 2;
+            margin-left: auto;
             padding: 8px 12px;
         }
 
+        &.is-condensed .nav-toggle {
+            margin-left: 0;
+        }
+
+        // Drawer that grows from the Menu button (top right).
         nav {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            left: 0;
             display: none;
-            flex-basis: 100%;
             flex-direction: column;
-            gap: 0;
-            padding-top: 8px;
-            border-top: 1px solid $border;
+            gap: 2px;
+            margin: 0;
+            padding: 8px;
+            background: $ivory;
+            border: 1px solid rgba(36, 61, 50, .14);
+            border-radius: 20px;
+            box-shadow: $shadow-pill;
+            transform-origin: top right;
 
             a {
-                padding: 12px 0;
+                padding: 12px 14px;
                 font-size: 1.05rem;
-                border-bottom: 1px solid $border;
+                border-radius: 12px;
+
+                &[aria-current] {
+                    background: $sage-light;
+                }
             }
         }
 
+        // Only opening animates; closing is instant, so focus and the
+        // display state change together.
         &.is-nav-open nav {
             display: flex;
+            transition: opacity $duration $ease-out, transform $duration $ease-out;
+        }
+    }
+
+    @starting-style {
+        .js .site-header.is-nav-open nav {
+            opacity: 0;
+            transform: translateY(-6px) scale(.97);
         }
     }
 }

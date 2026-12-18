@@ -235,7 +235,7 @@ describe('loading and errors', () => {
 });
 
 describe('mobile layout', () => {
-    it('has no horizontal overflow and a working menu at 390px', async () => {
+    it('has no horizontal overflow, a fitting map and a working menu at 390px', async () => {
         const page = await openExplorer({ width: 390, height: 844, mobile: true });
 
         const [viewport, scrollWidth] = await page.eval(() =>
@@ -252,11 +252,12 @@ describe('mobile layout', () => {
         assert.equal(await navHidden(), true, 'Escape closes the menu');
         assert.equal(await page.eval(() => document.activeElement.className), 'nav-toggle');
 
+        // The whole floor fits: no sideways scrolling, so no extra tab stop.
         const map = await page.eval(() => {
             const region = document.querySelector('.map-scroll');
             return [region.scrollWidth > region.clientWidth, region.getAttribute('tabindex')];
         });
-        assert.deepEqual(map, [true, '0'], 'map scrolls inside a focusable region');
+        assert.deepEqual(map, [false, null], 'map fits the screen without scrolling');
 
         assert.deepEqual(page.problems, []);
         await page.close();

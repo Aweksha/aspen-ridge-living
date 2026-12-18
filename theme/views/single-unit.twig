@@ -29,6 +29,9 @@
         <p class="unit-price">
             {{ unit.rent ?: 'Rent not listed' }}
         </p>
+        {% if unit.rent %}
+            <p class="unit-price-note">Sample rent for a fictional property.</p>
+        {% endif %}
     </header>
 
     <div class="unit-page-layout">

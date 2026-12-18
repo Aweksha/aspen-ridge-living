@@ -1,7 +1,8 @@
 # Aspen Ridge Living
 
-An interactive apartment leasing site for a fictional residential community
-in Denver, Colorado, built as a custom WordPress theme and plugin.
+A portfolio project: an interactive apartment site for a fictional
+residential community in Denver, Colorado, built as a custom WordPress theme
+and plugin.
 
 Visitors filter twelve apartments by size, availability and rent, explore
 them on an SVG floor map of the building, and open a page for each home with
@@ -22,7 +23,7 @@ the editing workflow run in a local install set up with `scripts/setup.sh`.
 | --- | --- |
 | ![Explorer](screenshots/explorer-desktop.png) | ![Unit page](screenshots/unit-page-desktop.png) |
 
-| Mobile | Mobile map (scrolls sideways) | Empty filter state |
+| Mobile | Mobile map | Empty filter state |
 | --- | --- | --- |
 | ![Mobile home](screenshots/home-mobile.png) | ![Mobile explorer](screenshots/explorer-mobile.png) | ![Empty state](screenshots/explorer-empty-state.png) |
 
@@ -31,10 +32,22 @@ the editing workflow run in a local install set up with `scripts/setup.sh`.
 - **Interactive floor map.** An SVG plan of each floor, drawn from REST API
   data. Units show their status in text as well as colour, and can be
   explored with a mouse, touch or the keyboard (arrow keys, Home, End,
-  Enter).
+  Enter). On phones the whole floor fits the screen.
 - **Live filters.** Bedrooms, availability and maximum rent update the map,
-  the result cards and a screen reader status message together. Empty
-  results suggest the other floor or a reset.
+  the result cards and a screen reader status message together. Units
+  outside the filters say so on the map. Empty results suggest the other
+  floor or a reset. Filters are kept for the browser tab when you visit a
+  unit and come back.
+- **Data-driven hero.** The headline area shows the real inventory: counts,
+  rent range, a Floor 1 preview and a featured available home, read from
+  the same unit data as the map.
+- **Floating header.** A sticky pill that condenses after scrolling, marks
+  the section in view and keeps "Explore apartments" in reach; a drawer on
+  phones.
+- **Restrained motion.** Floor toggle glide, details crossfade, a single
+  selection pulse, staged dimming of filtered units and a one-time hero
+  reveal, all 260–420 ms (the reveal ~0.9 s) and off under reduced
+  motion.
 - **Unit pages.** Each apartment has its own page with validated data,
   amenities, an original floor plan and previous/next navigation. Missing
   or invalid data shows "Not listed" instead of a wrong value.
@@ -71,7 +84,7 @@ theme/                      Aspen Ridge Living theme
   inc/                      view models, SEO metadata, image settings
   views/                    Twig templates and partials
   src/scss, src/js          sources; compiled to assets/
-scripts/                    setup, seeding, floor plans, export and test scripts
+scripts/                    setup, seeding, floor plans, brand motif, export and test scripts
 tests/browser/              browser, keyboard and accessibility tests
 docs/                       architecture, API, testing, audit results
 screenshots/                images used in this README
@@ -153,6 +166,8 @@ site. What each suite covers, and how a fresh install was verified, is in
 - [Testing](docs/testing.md): test suites and verification results
 - [Accessibility, SEO and performance](docs/accessibility-performance.md):
   audit method and measured results
+- [Design tokens](docs/design-tokens.md): palette, status colours, type,
+  motion and the contour motif
 - [Deployment](docs/deployment.md): static export to GitHub Pages and how
   to update it
 - [AI-assisted review](docs/ai-assisted-review.md): defects found during

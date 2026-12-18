@@ -9,6 +9,27 @@ import {
 } from './format.js';
 
 const explorer = document.querySelector('#apartment-explorer');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Filters are remembered for the browser tab, so "View on floor map" from
+// a unit page returns to the same filtered view.
+const FILTER_KEY = 'aspen-explorer-filters';
+
+function readStoredFilters() {
+    try {
+        return JSON.parse(sessionStorage.getItem(FILTER_KEY)) || {};
+    } catch {
+        return {};
+    }
+}
+
+function storeFilters(filters) {
+    try {
+        sessionStorage.setItem(FILTER_KEY, JSON.stringify(filters));
+    } catch {
+        // Storage can be unavailable (private mode); filters just reset.
+    }
+}
 
 function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -44,6 +65,7 @@ function initializeExplorer() {
     const count = document.querySelector('#inventory-count');
     const floorTitle = document.querySelector('#floor-title');
     const floorButtons = explorer.querySelectorAll('[data-floor]');
+    const floorSelector = explorer.querySelector('.floor-selector');
     const announcer = document.querySelector('#explorer-announcer');
     const mapScroll = explorer.querySelector('.map-scroll');
 
@@ -51,8 +73,13 @@ function initializeExplorer() {
         status: 'loading',
         units: [],
         floor: 1,
-        selected: null
+        selected: null,
+        pulseId: null
     };
+
+    // Id of the unit the details panel last showed (undefined before the
+    // first render, so the initial content does not animate in).
+    let shownId;
 
     function currentFilters() {
         return Object.fromEntries(new FormData(form));
@@ -77,7 +104,9 @@ function initializeExplorer() {
 
     function selectUnit(unit, focusMap = false) {
         state.selected = unit;
+        state.pulseId = unit.id;
         render();
+        state.pulseId = null;
 
         announce(`Unit ${unit.unit_number} selected: ` +
             `${bedroomLabel(unit.bedrooms)}, ${unit.availability}, ` +
@@ -93,8 +122,13 @@ function initializeExplorer() {
             return null;
         }
 
-        const figure = element('figure', 'unit-detail-plan');
+        const figure = element('figure', 'unit-detail-plan is-loading');
         const image = element('img');
+
+        // A placeholder holds the plan's space until the image arrives.
+        const loaded = () => figure.classList.remove('is-loading');
+        image.addEventListener('load', loaded, { once: true });
+        image.addEventListener('error', loaded, { once: true });
 
         image.src = unit.floor_plan_image;
 
@@ -163,7 +197,8 @@ function initializeExplorer() {
             amenities.append(element('li', '', amenity));
         });
 
-        details.append(heading, price);
+        details.append(heading, price,
+            element('p', 'unit-price-note', 'Sample rent for a fictional property.'));
 
         const plan = renderFloorPlan(unit);
         if (plan) details.append(plan);
@@ -178,6 +213,23 @@ function initializeExplorer() {
             `View Unit ${unit.unit_number} details`);
 
         if (link) details.append(link);
+    }
+
+    // Crossfade the panel when it switches to a different unit, so the eye
+    // follows the change instead of seeing a hard cut.
+    function transitionDetails() {
+        const id = state.selected?.id ?? null;
+
+        if (shownId !== undefined && id !== shownId && !reducedMotion.matches &&
+            typeof details.animate === 'function') {
+            details.getAnimations().forEach(animation => animation.cancel());
+            details.animate([
+                { opacity: 0, filter: 'blur(4px)', transform: 'translateY(6px)' },
+                { opacity: 1, filter: 'blur(0)', transform: 'none' }
+            ], { duration: 280, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+        }
+
+        shownId = id;
     }
 
     function renderEmpty(filters) {
@@ -279,15 +331,20 @@ function initializeExplorer() {
                 String(Number(floorButton.dataset.floor) === state.floor));
         });
 
+        // Drives the sliding highlight behind the pressed floor button.
+        if (floorSelector) floorSelector.dataset.active = String(state.floor);
+
         renderFloorMap(
             map,
             floorUnits,
             matching,
             state.selected,
-            unit => selectUnit(unit, true)
+            unit => selectUnit(unit, true),
+            { pulseId: state.pulseId }
         );
 
         renderDetails(state.selected, matching.length);
+        transitionDetails();
         renderResults(matching, filters);
     }
 
@@ -363,6 +420,8 @@ function initializeExplorer() {
                 unit => unit.unit_number === requested
             );
 
+            restoreFilters(initial);
+
             if (initial) {
                 state.floor = Number(initial.floor);
                 state.selected = initial;
@@ -372,6 +431,29 @@ function initializeExplorer() {
         } catch (error) {
             console.error(error);
             renderError(retrying);
+        }
+    }
+
+    // Put back this tab's last filters, unless they would hide the unit a
+    // link asked for; then the link wins and the filters start clear.
+    function restoreFilters(requested) {
+        const stored = readStoredFilters();
+        const names = ['bedrooms', 'availability', 'max_rent'];
+
+        names.forEach(name => {
+            const field = form.elements[name];
+            const value = String(stored[name] ?? '');
+
+            if (field && [...field.options].some(option => option.value === value)) {
+                field.value = value;
+            }
+        });
+
+        if (requested &&
+            !filterUnits(state.units, Number(requested.floor), currentFilters())
+                .some(unit => unit.id === requested.id)) {
+            form.reset();
+            storeFilters({});
         }
     }
 
@@ -385,10 +467,16 @@ function initializeExplorer() {
         event.preventDefault();
     });
 
-    form.addEventListener('change', render);
+    form.addEventListener('change', () => {
+        storeFilters(currentFilters());
+        render();
+    });
 
     form.addEventListener('reset', () => {
-        requestAnimationFrame(render);
+        requestAnimationFrame(() => {
+            storeFilters({});
+            render();
+        });
     });
 
     // The map region is a tab stop only when it actually scrolls.

@@ -1,18 +1,47 @@
+// Aspen Ridge brand tokens. docs/design-tokens.md documents each one.
+
+// Core palette
 $pine: #243D32;
+$pine-mid: #3B5144;
 $sage: #78866B;
+$sage-light: #E8EBE2;
 $ivory: #F7F5EF;
-$bronze: #B89565;
+$bronze: #B89565;       // ochre signature: sun, active marks, featured accents
+$bronze-text: #8A6A3C;  // ochre dark enough for text and icons on white (4.9:1)
 $charcoal: #252824;
 $white: #FFFFFF;
 $muted: #62685F;
 $border: #DDE1D8;
+
+// Availability status: map fill, badge background, badge text
+$status-available: #C6DDC9;
+$status-available-bg: #E0EEE1;
+$status-available-text: #245334;
+$status-reserved: #EAD5A5;
+$status-reserved-bg: #F3E5C4;
+$status-reserved-text: #71511C;
+$status-occupied: #D8DADD;
+$status-occupied-bg: #E5E7EA;
+$status-occupied-text: #42474E;
+$status-filtered: #EFEEE8;
+$status-filtered-text: #5D635A;
 
 $font-heading: 'Playfair Display', Georgia, serif;
 $font-body: 'Inter', Arial, sans-serif;
 
 $container: 1280px;
 $radius: 8px;
+$radius-pill: 999px;
+$shadow-card: 0 18px 40px -18px rgba(20, 35, 28, .45);
+$shadow-pill: 0 10px 30px -12px rgba(20, 35, 28, .35);
+
+// Motion: short, ease-out, interruptible. Off under prefers-reduced-motion.
+$ease-out: cubic-bezier(.2, .7, .2, 1);
+$duration: 260ms;
 $transition: 200ms ease;
+
+$header-height: 84px;
+$header-height-mobile: 72px;
 
 $breakpoint-mobile: 768px;
 $breakpoint-tablet: 1024px;

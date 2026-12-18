@@ -31,18 +31,18 @@
     color: v.$muted;
 
     &.status-available {
-        background: #e0eee1;
-        color: #245334;
+        background: v.$status-available-bg;
+        color: v.$status-available-text;
     }
 
     &.status-reserved {
-        background: #f3e5c4;
-        color: #71511c;
+        background: v.$status-reserved-bg;
+        color: v.$status-reserved-text;
     }
 
     &.status-occupied {
-        background: #e5e7ea;
-        color: #42474e;
+        background: v.$status-occupied-bg;
+        color: v.$status-occupied-text;
     }
 }
 
@@ -51,6 +51,16 @@
     font-weight: 700;
     color: v.$pine;
     margin: 1.5rem 0;
+}
+
+.unit-detail-panel .unit-price {
+    margin-bottom: .25rem;
+}
+
+.unit-detail-panel .unit-price-note {
+    margin: 0 0 1.25rem;
+    font-size: .8rem;
+    color: v.$muted;
 }
 
 .unit-specs {
@@ -94,11 +104,17 @@
     margin-top: 2.5rem;
 }
 
+// A compact strip: the map and details panel lead, the list is for
+// scanning and comparing at a glance.
+.inventory-results h3 {
+    font-size: 1.1rem;
+}
+
 .unit-results {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+    gap: .75rem;
+    margin-top: .75rem;
 }
 
 .unit-result {
@@ -107,6 +123,7 @@
     background: v.$white;
     border: 1px solid v.$border;
     border-radius: v.$radius;
+    transition: border-color v.$transition, box-shadow v.$transition;
 
     &.is-selected,
     &:hover {
@@ -120,9 +137,10 @@
     flex: 1;
     flex-direction: column;
     align-items: flex-start;
-    gap: .6rem;
+    gap: .3rem;
     width: 100%;
-    padding: 1.25rem;
+    padding: .85rem 1rem;
+    font-size: .85rem;
     background: transparent;
     color: v.$charcoal;
     border: 0;
@@ -132,13 +150,14 @@
     cursor: pointer;
 
     strong {
-        font-size: 1.2rem;
+        margin-top: .2rem;
+        font-size: 1.05rem;
         color: v.$pine;
     }
 }
 
 .unit-result-link {
-    padding: .75rem 1.25rem;
+    padding: .6rem 1rem;
     border-top: 1px solid v.$border;
     color: v.$pine;
     font-size: .85rem;
@@ -163,7 +182,8 @@
     border-radius: v.$radius;
 }
 
-// Floor plan preview in the selected-apartment panel.
+// Floor plan preview in the selected-apartment panel. The fixed aspect
+// ratio reserves its space; a shimmer shows until the image arrives.
 .unit-detail-plan {
     margin: 0 0 1.25rem;
 
@@ -174,6 +194,25 @@
         background: v.$ivory;
         border: 1px solid v.$border;
         border-radius: 4px;
+        transition: opacity v.$duration v.$ease-out;
+    }
+
+    &.is-loading img {
+        opacity: 0;
+    }
+
+    &.is-loading {
+        position: relative;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto;
+            aspect-ratio: 4 / 3;
+            background: #eceee8;
+            border-radius: 4px;
+            animation: aspen-pulse 1.4s ease-in-out infinite;
+        }
     }
 
     figcaption {
@@ -187,7 +226,9 @@
 .explorer-message {
     grid-column: 1 / -1;
     padding: 1.5rem;
-    background: v.$white;
+    background:
+        url('../images/contours-dark.svg') right -120px center / 520px auto no-repeat,
+        v.$white;
     border: 1px solid v.$border;
     border-left: 4px solid v.$sage;
     border-radius: v.$radius;
@@ -276,12 +317,11 @@
     }
 
     .unit-result-select {
-        padding: 1rem;
-        gap: .4rem;
-        font-size: .9rem;
+        padding: .85rem;
+        font-size: .85rem;
     }
 
     .unit-result-link {
-        padding: .75rem 1rem;
+        padding: .6rem .85rem;
     }
 }

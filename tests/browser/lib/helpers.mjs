@@ -54,6 +54,12 @@ export async function runAxe(page) {
     const source = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
     return page.eval(`(async () => {
+        // Let one-off entrance animations finish: contrast measured while
+        // an element fades in is not what a reader sees.
+        await Promise.all(document.getAnimations()
+            .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
+            .map(animation => animation.finished.catch(() => {})));
+
         if (!window.axe) { ${source}\n }
         const result = await axe.run(document, {
             runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }

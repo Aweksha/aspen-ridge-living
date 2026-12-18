@@ -4,8 +4,11 @@
     box-sizing: border-box;
 }
 
+// The floating header overlaps the page: anchor jumps and focus scrolling
+// stop below it, so it never hides the target (WCAG 2.4.11).
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(#{$header-height} + 16px);
 }
 
 body {

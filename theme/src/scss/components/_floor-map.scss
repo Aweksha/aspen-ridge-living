@@ -57,24 +57,53 @@
     margin: 1.5rem 0;
 }
 
+// Segmented control: a pine pill glides behind the pressed floor.
 .floor-selector {
-    display: flex;
-    gap: .5rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 4px;
+    background: v.$white;
+    border: 1px solid v.$pine;
+    border-radius: v.$radius-pill;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 4px;
+        width: calc(50% - 4px);
+        background: v.$pine;
+        border-radius: v.$radius-pill;
+        transition: transform v.$duration v.$ease-out;
+    }
+
+    &[data-active='2']::before {
+        transform: translateX(100%);
+    }
 
     button {
-        padding: .75rem 1.5rem;
-        min-height: 44px;
-        background: v.$white;
+        position: relative;
+        padding: .6rem 1.5rem;
+        min-height: 40px;
+        background: transparent;
         color: v.$pine;
-        border: 1px solid v.$pine;
-        border-radius: 5px;
+        border: 0;
+        border-radius: v.$radius-pill;
+        font-weight: 600;
         cursor: pointer;
+        transition: color v.$duration v.$ease-out;
 
         &[aria-pressed='true'] {
-            background: v.$pine;
             color: v.$white;
         }
     }
+}
+
+// Without the script's data-active (no JS yet), mark the pressed button itself.
+.floor-selector:not([data-active]) button[aria-pressed='true'] {
+    background: v.$pine;
 }
 
 .explorer-layout {
@@ -130,9 +159,9 @@
     }
 }
 
-.legend-available { background: #c6ddc9; }
-.legend-reserved { background: #ead5a5; }
-.legend-occupied { background: #d8dadd; }
+.legend-available { background: v.$status-available; }
+.legend-reserved { background: v.$status-reserved; }
+.legend-occupied { background: v.$status-occupied; }
 
 #building-map {
     display: block;
@@ -147,10 +176,6 @@
         outline: 3px solid v.$pine;
         outline-offset: 4px;
     }
-}
-
-.map-scroll-hint {
-    display: none;
 }
 
 .building-outline {
@@ -189,31 +214,42 @@
     .unit-shape {
         stroke: #65766a;
         stroke-width: 1.5;
-        transition: fill 200ms ease;
+        transition:
+            fill v.$duration v.$ease-out,
+            stroke v.$duration v.$ease-out,
+            stroke-width 150ms v.$ease-out;
     }
 
     text {
-        fill: #243d32;
+        fill: v.$pine;
         text-anchor: middle;
         pointer-events: none;
+        transition: fill v.$duration v.$ease-out;
     }
 
-    &.status-available .unit-shape { fill: #c6ddc9; }
-    &.status-reserved .unit-shape { fill: #ead5a5; }
-    &.status-occupied .unit-shape { fill: #d8dadd; }
+    &.status-available .unit-shape { fill: v.$status-available; }
+    &.status-reserved .unit-shape { fill: v.$status-reserved; }
+    &.status-occupied .unit-shape { fill: v.$status-occupied; }
 
     .unit-number {
         font-size: 26px;
         font-weight: 700;
     }
 
+    .unit-status {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
     .unit-label {
         font-size: 15px;
     }
 
-    .unit-status {
+    .unit-filter-note {
         font-size: 12px;
-        text-transform: capitalize;
+        font-style: italic;
     }
 
     .unit-interior {
@@ -247,10 +283,42 @@
         stroke-dasharray: 8 5;
     }
 
+    // Outside the filters: a quiet dashed tile that still reads clearly,
+    // with "Outside filters" written on it. Colours transition, so the
+    // change is staged rather than snapped.
     &.is-filtered {
-        opacity: .3;
         cursor: default;
+
+        .unit-shape {
+            fill: v.$status-filtered;
+            stroke: #8a9188;
+            stroke-dasharray: 6 5;
+        }
+
+        text {
+            fill: v.$status-filtered-text;
+        }
+
+        .unit-interior {
+            opacity: .3;
+        }
     }
+
+    // A single ring that expands and fades when a unit is chosen.
+    .unit-pulse {
+        fill: none;
+        stroke: v.$bronze;
+        stroke-width: 4;
+        pointer-events: none;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: unit-pulse 420ms v.$ease-out forwards;
+    }
+}
+
+@keyframes unit-pulse {
+    from { opacity: .9; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.06); }
 }
 
 .map-note {
@@ -285,33 +353,40 @@
         padding: 1rem;
     }
 
-    // Keep unit labels legible: the map keeps a minimum width and scrolls.
-    .map-scroll {
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        -webkit-overflow-scrolling: touch;
+    // The whole floor fits the screen: no sideways scrolling. Labels grow
+    // and the bedroom and filter lines are left to the list and details
+    // panel, so the map shows unit number and status at a readable size.
+    .map-unit {
+        .unit-number {
+            font-size: 50px;
+        }
+
+        .unit-status {
+            font-size: 30px;
+            transform: translateY(24px);
+        }
+
+        .unit-label,
+        .unit-filter-note {
+            display: none;
+        }
     }
 
-    #building-map {
-        min-width: 560px;
+    .corridor-label {
+        font-size: 20px;
     }
 
-    .map-scroll-hint {
-        display: block;
-        margin-top: .25rem;
+    .map-common-area text {
+        font-size: 18px;
     }
 
     .floor-selector {
         width: 100%;
-
-        button {
-            flex: 1;
-        }
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .map-unit .unit-shape {
-        transition: none;
+    .map-unit .unit-pulse {
+        display: none;
     }
 }

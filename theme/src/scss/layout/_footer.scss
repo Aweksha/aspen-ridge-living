@@ -2,7 +2,9 @@
 
 .site-footer {
     padding: 56px clamp(24px, 6vw, 100px) 32px;
-    background: $pine;
+    background:
+        url('../images/contours-light.svg') right -160px center / 900px auto no-repeat,
+        $pine;
     color: $ivory;
 
     .site-logo {
